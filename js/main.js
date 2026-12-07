@@ -167,34 +167,45 @@
     });
   });
 
-  /* --- scroll reveal: elements below the fold fade up once as they enter (CSS hides nothing without JS) --- */
+  /* --- scroll reveal: below-the-fold groups fade in once, a little before they scroll into view.
+     Hero, forms, CTA bands, and notices are never hidden. If anything fails, content stays visible. --- */
   var revealEls=Array.prototype.slice.call(document.querySelectorAll(".reveal"));
   var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var NO_REVEAL=".page-hero,form,.media-form,.cta,.notice-bar,.emergency-bar,.promo-backdrop,.qm-backdrop,.nav,.drawer";
   var vh0=window.innerHeight||document.documentElement.clientHeight;
-  var armed=reduceMotion?[]:revealEls.filter(function(el){ return el.getBoundingClientRect().top>vh0*0.92; });
+  var armed=reduceMotion?[]:revealEls.filter(function(el){ return !el.closest(NO_REVEAL)&&el.getBoundingClientRect().top>vh0; });
   armed.forEach(function(el){ el.classList.add("armed"); });
-  function checkReveal(){
+  function show(el){
+    /* reveal the whole section together so a heading never waits for its text or buttons */
+    var group=el.closest("section,article,.svc-feature")||el;
+    [].forEach.call(group.querySelectorAll(".reveal.armed:not(.in)"),function(x){ x.classList.add("in"); });
+    el.classList.add("in");
+  }
+  function sweep(){
     var vh=window.innerHeight||document.documentElement.clientHeight;
     for(var i=armed.length-1;i>=0;i--){
-      var r=armed[i].getBoundingClientRect();
-      if(r.top<vh*0.92&&r.bottom>0){ armed[i].classList.add("in"); armed.splice(i,1); }
+      if(armed[i].classList.contains("in")){ armed.splice(i,1); continue; }
+      if(armed[i].getBoundingClientRect().top<vh*1.15){ show(armed[i]); armed.splice(i,1); }
     }
   }
   function onReveal(){}
-  if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
-    },{rootMargin:"0px 0px -8% 0px",threshold:0.01});
-    armed.forEach(function(el){ io.observe(el); });
-  } else {
+  if(armed.length){
+    if("IntersectionObserver" in window){
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ if(en.isIntersecting){ show(en.target); io.unobserve(en.target); } });
+      },{rootMargin:"0px 0px 15% 0px",threshold:0});
+      armed.forEach(function(el){ io.observe(el); });
+    }
+    /* backup for fast scrolling, jumps, and missed observer callbacks */
     var ticking=false;
-    onReveal=function(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ checkReveal(); ticking=false; }); } };
+    onReveal=function(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ sweep(); ticking=false; }); } };
     window.addEventListener("scroll",onReveal,{passive:true});
     window.addEventListener("resize",onReveal);
+    window.addEventListener("load",onReveal);
+    setTimeout(sweep,1500);
   }
-  window.addEventListener("load",checkReveal);
-  checkReveal();
-  setTimeout(checkReveal,200);
+
+  sweep();
 
   /* --- generic IntersectionObserver one-shot reveal (process steps, before/after pulse) --- */
   function onEnterOnce(el,cb){
