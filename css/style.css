@@ -1007,3 +1007,107 @@ picture{display:contents}
   .promo-modal--photo .promo-body>p{font-size:14px;margin-bottom:8px}
   .promo-modal--photo .promo-actions{margin-top:14px}
 }
+
+/* ============================================================
+   DESIGN REFINEMENT 2026-12
+   One spacing scale, one header offset, one feature-row pattern.
+   Later rules here replace the scattered values above.
+   ============================================================ */
+:root{
+  --header-h:calc(clamp(48px,5vw,60px) + 33px);   /* fixed nav: logo height + 2×16px padding + 1px rule */
+  --space-section:clamp(48px,7.8vw,112px);        /* ~48 phone · ~60–80 tablet · ~112 desktop */
+  --space-band:clamp(40px,5.4vw,72px);            /* short bands: intros, notes */
+  --space-gap:clamp(20px,2.8vw,40px);             /* white break between full-bleed image rows */
+  --space-head:clamp(16px,1.8vw,24px);            /* eyebrow → heading → description */
+  --space-cta:clamp(24px,2.4vw,32px);             /* description → buttons */
+  --measure:62ch;
+}
+
+/* ---------- section rhythm ---------- */
+.section,.why,.cta,.education{padding-block:var(--space-section)}
+.section-lg{padding-block:calc(var(--space-section) + 8px)}
+.intro-band{padding-block:var(--space-section) var(--space-band)}
+.services-intro,.service-note-section{padding-block:var(--space-band)}
+.section-head{margin-bottom:clamp(32px,4.5vw,56px)}
+.section-head h2,.intro-band h2,.services-intro h2,.education h2,.why-top h2{margin-top:var(--space-head)}
+.intro-band p,.services-intro p{margin-top:var(--space-head)}
+.education p{margin:var(--space-head) 0 var(--space-cta)}
+.cta p{margin-inline:auto}
+.cta-row,.contact-actions,.page-hero-cta{margin-top:var(--space-cta)}
+.page-hero-cta{margin-top:0}
+.wrap-narrow>.section-head~p,.wrap-narrow>.section-head~ul{max-width:var(--measure)}
+/* two plain white sections in a row: the second does not repeat the full top padding */
+.section:not([style*="background"]):not(.cta):not(.faq-section):not(.why):not(.stats):not(.season)+.section:not([style*="background"]):not(.cta):not(.faq-section):not(.why):not(.stats):not(.season){padding-top:calc(var(--space-section) * .45)}
+
+/* ---------- typography ---------- */
+.display{font-size:clamp(2.2rem,5.4vw,4.1rem);line-height:1.05}
+.h2{font-size:clamp(1.75rem,3.6vw,2.8rem);line-height:1.1}
+.h3,.season-card-body h3,.value-item h3,.pillar h3,.why-card h3{font-size:clamp(1.12rem,1.5vw,1.35rem);line-height:1.25;letter-spacing:-.01em}
+.eyebrow{font-size:12px;letter-spacing:.18em}
+p{text-wrap:pretty}
+
+/* ---------- buttons ---------- */
+.btn{min-height:48px;padding-inline:28px;border-radius:999px;font-size:13px;letter-spacing:.06em}
+.btn-lg{min-height:52px;padding-inline:34px;font-size:13.5px}
+.btn-sm{min-height:42px;padding-inline:22px}
+.btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn-red:focus-visible{outline-color:var(--ink)}
+.page-hero .btn:focus-visible,.cta .btn:focus-visible,.dark-feature .btn:focus-visible{outline-color:#fff}
+.btn:active{transform:none}
+
+/* ---------- headers ---------- */
+.breadcrumb{padding-top:calc(var(--header-h) + clamp(16px,2vw,24px));padding-bottom:clamp(14px,1.8vw,22px)}
+.page-hero{min-height:clamp(420px,62vh,620px);align-items:center}
+.page-hero.tall{min-height:clamp(520px,84vh,860px)}
+.page-hero-inner{padding-top:calc(var(--header-h) + clamp(28px,4vw,56px));padding-bottom:clamp(44px,6.5vw,84px)}
+.page-hero--video .page-hero-inner{padding-top:calc(var(--header-h) + clamp(28px,4vw,56px))}
+.breadcrumb+.page-hero{min-height:clamp(340px,50vh,520px)}
+.breadcrumb+.page-hero .page-hero-inner{padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(40px,6vw,72px)}
+.page-hero-inner h1{margin:var(--space-head) 0}
+.page-hero-inner>p{margin-bottom:var(--space-cta);max-width:56ch}
+.page-hero-media img,.page-hero-media picture img{object-position:center 40%}
+@media (max-width:640px){
+  .page-hero{min-height:auto}
+  .page-hero.tall{min-height:clamp(560px,88svh,760px)}
+}
+
+/* ---------- images inside <picture> fill their frame like a direct <img> ---------- */
+.media-frame>picture>img,.svc-feature-media picture img,.dark-feature-media picture img,.circle-value-photo picture img,.mosaic-cell picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ---------- feature rows (image + text) ---------- */
+.svc-feature{grid-template-columns:57fr 43fr;min-height:clamp(380px,38vw,540px);align-items:stretch}
+.svc-feature.reverse{grid-template-columns:43fr 57fr}
+.svc-feature-media{aspect-ratio:auto;align-self:stretch;min-height:clamp(320px,32vw,540px)}
+.svc-feature-media>img{position:absolute;inset:0;object-position:center 40%}
+.svc-feature-body{padding:clamp(36px,5vw,80px) clamp(28px,4.6vw,76px)}
+.svc-feature-body .eyebrow{margin-bottom:var(--space-head)}
+.svc-feature-body h2,.svc-feature-body h3.h2{margin-bottom:var(--space-head)}
+.svc-feature-body p{max-width:56ch}
+.svc-feature-body .btn,.svc-feature-body .contact-actions{margin-top:clamp(10px,1.4vw,18px)}
+/* a white break wherever two full-bleed image blocks would otherwise touch */
+.svc-feature+.svc-feature,.page-hero+.svc-feature,.emergency-bar+.svc-feature,.dark-feature+.svc-feature,.svc-feature+.dark-feature,.svc-feature+.mosaic-strip,.dark-feature+.mosaic-strip,.page-hero+.mosaic-strip{margin-top:var(--space-gap)}
+.svc-feature:last-of-type{margin-bottom:0}
+@media (max-width:1080px){
+  .svc-feature,.svc-feature.reverse{grid-template-columns:minmax(0,1fr);min-height:0}
+  .svc-feature-media{aspect-ratio:4/3;min-height:0;max-height:70vh}
+  .svc-feature-body{padding:clamp(32px,6vw,56px) var(--pad)}
+}
+
+/* ---------- dark feature and project cards: image fills the full panel height ---------- */
+.dark-feature-media{min-height:clamp(300px,34vw,560px)}
+.project-card{align-items:stretch}
+.project-card .media-frame{aspect-ratio:auto;height:100%;min-height:clamp(280px,30vw,440px);border-radius:0}
+.project-card .media-frame img{object-position:center 40%}
+@media (max-width:800px){.project-card .media-frame{aspect-ratio:4/3;height:auto;min-height:0}}
+
+/* ---------- homepage pieces ---------- */
+.season-grid{margin-top:clamp(32px,4vw,48px)}
+.season-card-body{padding:clamp(20px,2.4vw,28px);gap:var(--space-head)}
+.mosaic-strip{background:#fff;gap:4px}
+.areas-section,.ba-section{padding-block:var(--space-section)}
+
+/* ---------- emergency notice bars ---------- */
+.emergency-bar,.notice-bar{padding:clamp(16px,2vw,22px) var(--pad);line-height:1.55}
+.notice-bar{background:var(--red);color:#fff;text-align:center;font-weight:700}
+.notice-bar p{max-width:72ch;margin:0 auto}
+.notice-bar a{color:#fff;text-decoration:underline;text-underline-offset:3px}
