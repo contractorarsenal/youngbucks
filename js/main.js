@@ -840,8 +840,8 @@
   var PROMO_KEY="youngBucks.promoPopupDismissed";
   /* a dismissal (or a click on one of its buttons) is remembered in this browser for 30 days */
   var PROMO_QUIET_MS=30*24*60*60*1000;
-  /* phones: keep the automatic popup off; set to true to show it there as well */
-  var PROMO_ON_PHONES=false;
+  /* phones: the popup opens there too (Jay, 2026-12-07) */
+  var PROMO_ON_PHONES=true;
   function promoDismissed(){
     try{
       var t=parseInt(localStorage.getItem(PROMO_KEY)||"0",10);

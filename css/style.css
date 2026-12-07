@@ -995,3 +995,15 @@ picture{display:contents}
 @media (max-width:640px){.page-hero--video .page-hero-inner{padding-top:120px}}
 .promo-backdrop .promo-modal--photo{min-width:0;width:100%;box-sizing:border-box}
 .promo-modal--photo .promo-photo img{max-width:100%}
+/* breadcrumb clears the fixed header (header height = logo height + 33px) */
+.breadcrumb{padding-top:calc(clamp(48px,5vw,60px) + 47px)}
+/* popup on phones: large close target, scroll inside the card, buttons stay reachable */
+.promo-modal--photo .promo-close{width:44px;height:44px;font-size:24px}
+@media (max-width:640px){
+  .promo-backdrop{padding:12px;align-items:center}
+  .promo-modal--photo{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+  .promo-photo{height:120px}
+  .promo-modal--photo h3{font-size:1.25rem}
+  .promo-modal--photo .promo-body>p{font-size:14px;margin-bottom:8px}
+  .promo-modal--photo .promo-actions{margin-top:14px}
+}
