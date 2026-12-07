@@ -65,7 +65,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261207b">
 <style>
 .emergency-bar{background:var(--red);color:#fff;padding:16px var(--pad);text-align:center;font-weight:700;font-size:15px;letter-spacing:.02em}
 .emergency-bar a{color:#fff;text-decoration:underline;text-underline-offset:3px}
@@ -140,12 +140,6 @@
   </div>
 </div>
 
-<nav class="breadcrumb" aria-label="Breadcrumb"><ol>
-  <li><a href="/">Home</a></li>
-  <li><a href="/services.html">Services</a></li>
-  <li aria-current="page">Tree Removal</li>
-</ol></nav>
-
 <header class="page-hero tall">
   <div class="page-hero-media">
     <img src="https://github.com/user-attachments/assets/fc83ea66-9bbd-4452-a69d-510ce9ae4a52" alt="Tree removal on a home by Young Bucks Landscaping" fetchpriority="high">
@@ -185,57 +179,54 @@
   </div>
 </div>
 
-<div class="svc-feature reveal">
-  <div class="svc-feature-media"><img loading="lazy" src="https://github.com/user-attachments/assets/dedbb9a9-0c67-41b0-b913-98cef10bdbca" alt="Hazardous tree removal by Young Bucks"></div>
-  <div class="svc-feature-body">
-    <span class="eyebrow">Emergency &amp; Hazard</span>
-    <h2 class="h2">Hazardous Trees</h2>
+<section class="svc-group" style="background:var(--warm-gray)" aria-labelledby="tr-more">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow reveal">More tree work</span><h2 class="h2 reveal" data-d="1" id="tr-more">Hazards, storms, tight access, and cleanup</h2></div></div>
+    <div class="svc-cards svc-cards--2">
+<article class="svc-card reveal">
+  <span class="media-frame"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/dedbb9a9-0c67-41b0-b913-98cef10bdbca" alt="Young Bucks crew removing a hazardous tree"></span>
+  <div class="svc-card-body"><span class="eyebrow">Emergency &amp; Hazard</span>
+    <h3>Hazardous Trees</h3>
     <p>Leaning trunks over structures, dead trees near power lines, and trees actively failing are our specialty. Technical rigging and sectional takedowns let us remove trees other companies turn down, safely and with cost confirmed before work starts.</p>
-    <button type="button" class="btn btn-red" data-open-quote data-service="tree-removal" data-placement="svc_feature_hazard">Request Emergency Tree Service</button>
+    <div class="svc-card-actions"><button type="button" class="btn btn-red btn-sm" data-open-quote data-service="tree-removal" data-placement="svc_feature_hazard">Request Emergency Tree Service</button></div>
   </div>
-</div>
-
-<div class="svc-feature reverse reveal">
-  <div class="svc-feature-media"><picture><source type="image/avif" srcset="/assets/photos/young-bucks-felled-tree-cleanup-480.avif 480w, /assets/photos/young-bucks-felled-tree-cleanup-800.avif 800w, /assets/photos/young-bucks-felled-tree-cleanup-1200.avif 1200w" sizes="(max-width: 860px) 100vw, 50vw"><img src="/assets/photos/young-bucks-felled-tree-cleanup-800.jpg" width="800" height="1066" alt="Young Bucks crew member beside a felled tree and cut limbs" loading="lazy" decoding="async" style="object-position:center 60%"></picture></div>
-  <div class="svc-feature-body alt">
-    <span class="eyebrow">Fast Response</span>
-    <h2 class="h2">Storm Damage</h2>
+</article>
+<article class="svc-card reveal">
+  <span class="media-frame"><picture><source type="image/avif" srcset="/assets/photos/young-bucks-felled-tree-cleanup-480.avif 480w, /assets/photos/young-bucks-felled-tree-cleanup-800.avif 800w, /assets/photos/young-bucks-felled-tree-cleanup-1200.avif 1200w" sizes="(max-width: 640px) 100vw, 50vw"><img src="/assets/photos/young-bucks-felled-tree-cleanup-800.jpg" width="800" height="1066" alt="Crew member beside a felled tree and cut limbs" loading="lazy" decoding="async" style="object-position:center 60%"></picture></span>
+  <div class="svc-card-body"><span class="eyebrow">Fast Response</span>
+    <h3>Storm Damage</h3>
     <p>Downed limbs, split trunks, and trees that came down in a storm need a fast, careful response. We assess the risk, make your property safe, and clear debris so you're not left waiting.</p>
-    <div class="contact-actions" style="justify-content:flex-start;margin-top:0">
-      <button type="button" class="btn btn-red" data-open-quote data-service="storm-tree" data-placement="svc_feature_storm">Report Storm Damage</button>
-      <a href="/emergency-tree-service.html" class="btn btn-outline">Emergency Tree Service</a>
+    <div class="svc-card-actions"><button type="button" class="btn btn-red btn-sm" data-open-quote data-service="storm-tree" data-placement="svc_feature_storm">Report Storm Damage</button><a href="/emergency-tree-service.html" class="btn btn-outline btn-sm">Emergency Tree Service</a></div>
+  </div>
+</article>
+<article class="svc-card reveal">
+  <span class="media-frame"><picture><source type="image/avif" srcset="/assets/photos/young-bucks-climber-chainsaw-residential-tree-work-480.avif 480w, /assets/photos/young-bucks-climber-chainsaw-residential-tree-work-800.avif 800w, /assets/photos/young-bucks-climber-chainsaw-residential-tree-work-1200.avif 1200w" sizes="(max-width: 640px) 100vw, 50vw"><img src="/assets/photos/young-bucks-climber-chainsaw-residential-tree-work-800.jpg" width="800" height="1066" alt="Climber in a harness carrying a chainsaw toward a home" loading="lazy" decoding="async"></picture></span>
+  <div class="svc-card-body"><span class="eyebrow">Technical Work</span>
+    <h3>Difficult-Access Trees</h3>
+    <p>Steep terrain, tight side yards, trees wedged between structures — difficult access is routine work for our crew. We bring the rigging and equipment these sites require. Where a removal leaves a slope that needs support, see our <a href="retaining-walls.html">retaining walls</a>.</p>
+    <div class="svc-card-actions"><button type="button" class="btn btn-red btn-sm" data-open-quote data-service="tree-removal" data-placement="svc_feature_terrain">Ask About Access</button></div>
+  </div>
+</article>
+<article class="svc-card reveal">
+  <span class="media-frame"><picture><source type="image/avif" srcset="/assets/photos/young-bucks-compact-loader-grapple-480.avif 480w, /assets/photos/young-bucks-compact-loader-grapple-800.avif 800w, /assets/photos/young-bucks-compact-loader-grapple-1200.avif 1200w" sizes="(max-width: 640px) 100vw, 50vw"><img src="/assets/photos/young-bucks-compact-loader-grapple-800.jpg" width="800" height="1066" alt="Compact loader with a grapple attachment" loading="lazy" decoding="async"></picture></span>
+  <div class="svc-card-body"><span class="eyebrow">Included Every Job</span>
+    <h3>Full Cleanup</h3>
+    <p>We clean up debris after the job. Brush can be chipped on site, and logs can be cut to rounds or hauled away, depending on your preference. Ask about cleanup terms when you get your estimate.</p>
+    <div class="svc-card-actions"><button type="button" class="btn btn-red btn-sm" data-open-quote data-service="tree-removal" data-placement="svc_feature_cleanup">Request a Free Estimate</button></div>
+  </div>
+</article>
     </div>
   </div>
-</div>
-
-<div class="svc-feature reveal">
-  <div class="svc-feature-media"><img loading="lazy" src="https://github.com/user-attachments/assets/9f89b48f-d13d-468f-8150-35c1c8807bab" alt="Difficult access tree work by Young Bucks"></div>
-  <div class="svc-feature-body">
-    <span class="eyebrow">Technical Work</span>
-    <h2 class="h2">Difficult-Access Trees</h2>
-    <p>Steep terrain, tight side yards, trees wedged between structures — difficult access is routine work for our crew. We bring the rigging and equipment these sites require. Where a removal leaves a slope that needs support, see our <a href="retaining-walls.html">retaining walls</a>.</p>
-    <button type="button" class="btn btn-red" data-open-quote data-service="tree-removal" data-placement="svc_feature_terrain">Ask About Access</button>
-  </div>
-</div>
-
-<div class="svc-feature reverse reveal">
-  <div class="svc-feature-media"><img loading="lazy" src="https://github.com/user-attachments/assets/5deeffb5-5ece-4897-b66f-527b2cb95049" alt="Tree service cleanup by Young Bucks"></div>
-  <div class="svc-feature-body alt">
-    <span class="eyebrow">Included Every Job</span>
-    <h2 class="h2">Full Cleanup</h2>
-    <p>We clean up debris after the job. Brush can be chipped on site, and logs can be cut to rounds or hauled away, depending on your preference. Ask about cleanup terms when you get your estimate.</p>
-    <button type="button" class="btn btn-ink" data-open-quote data-service="tree-removal" data-placement="svc_feature_cleanup">Request a Free Estimate</button>
-  </div>
-</div>
+</section>
 
 <!-- Photo gallery strip -->
-<div class="mosaic-strip">
-  <div class="mosaic-cell"><img src="https://github.com/user-attachments/assets/dedbb9a9-0c67-41b0-b913-98cef10bdbca" alt="Hazardous tree work" loading="lazy"></div>
-  <div class="mosaic-cell"><img src="https://github.com/user-attachments/assets/12ed07de-90f2-48d2-a836-65a2a9186d2c" alt="Tree cutting by Young Bucks" loading="lazy"></div>
-  <div class="mosaic-cell"><img src="https://github.com/user-attachments/assets/98a691fb-b35a-4651-a296-1719781e2b38" alt="Tree service by Young Bucks" loading="lazy"></div>
-  <div class="mosaic-cell"><img src="https://github.com/user-attachments/assets/fc83ea66-9bbd-4452-a69d-510ce9ae4a52" alt="Tree removal on home" loading="lazy"></div>
-  <div class="mosaic-cell"><img src="https://github.com/user-attachments/assets/9f89b48f-d13d-468f-8150-35c1c8807bab" alt="More tree service" loading="lazy"></div>
-  <div class="mosaic-cell"><img src="https://github.com/user-attachments/assets/5deeffb5-5ece-4897-b66f-527b2cb95049" alt="Tree service vehicle" loading="lazy"></div>
+<div class="mosaic-strip" aria-label="Young Bucks tree crew photos">
+  <div class="mosaic-cell"><picture><source type="image/avif" srcset="/assets/photos/young-bucks-tree-crew-climbing-gear-480.avif 480w, /assets/photos/young-bucks-tree-crew-climbing-gear-800.avif 800w, /assets/photos/young-bucks-tree-crew-climbing-gear-1200.avif 1200w" sizes="(max-width: 700px) 50vw, 17vw"><img src="/assets/photos/young-bucks-tree-crew-climbing-gear-800.jpg" width="800" height="1066" alt="Crew members in helmets and climbing gear" loading="lazy" decoding="async"></picture></div>
+  <div class="mosaic-cell"><img src="https://github.com/user-attachments/assets/7448deab-3783-4a44-a392-8dac2b9a57ea" alt="Young Bucks crew on a job site" loading="lazy"></div>
+  <div class="mosaic-cell"><picture><source type="image/avif" srcset="/assets/photos/young-bucks-chainsaws-tree-service-equipment-480.avif 480w, /assets/photos/young-bucks-chainsaws-tree-service-equipment-800.avif 800w, /assets/photos/young-bucks-chainsaws-tree-service-equipment-1200.avif 1200w" sizes="(max-width: 700px) 50vw, 17vw"><img src="/assets/photos/young-bucks-chainsaws-tree-service-equipment-800.jpg" width="800" height="1066" alt="Chainsaws set out before tree work" loading="lazy" decoding="async"></picture></div>
+  <div class="mosaic-cell"><picture><source type="image/avif" srcset="/assets/photos/young-bucks-tree-crew-helicopter-480.avif 480w, /assets/photos/young-bucks-tree-crew-helicopter-800.avif 800w, /assets/photos/young-bucks-tree-crew-helicopter-1200.avif 1200w" sizes="(max-width: 700px) 50vw, 17vw"><img src="/assets/photos/young-bucks-tree-crew-helicopter-800.jpg" width="800" height="1066" alt="Tree crew standing in front of a helicopter on a past project" loading="lazy" decoding="async"></picture></div>
+  <div class="mosaic-cell"><picture><source type="image/avif" srcset="/assets/photos/young-bucks-service-truck-helicopter-field-480.avif 480w, /assets/photos/young-bucks-service-truck-helicopter-field-800.avif 800w, /assets/photos/young-bucks-service-truck-helicopter-field-1200.avif 1200w" sizes="(max-width: 700px) 50vw, 17vw"><img src="/assets/photos/young-bucks-service-truck-helicopter-field-800.jpg" width="800" height="1066" alt="Young Bucks service truck in a field" loading="lazy" decoding="async"></picture></div>
+  <div class="mosaic-cell"><img src="https://github.com/user-attachments/assets/98a691fb-b35a-4651-a296-1719781e2b38" alt="Tree removal on a wooded hillside" loading="lazy"></div>
 </div>
 
 <!-- REVIEWS -->
@@ -393,7 +384,7 @@
     <div class="qm-footer" id="qmFooter"></div>
   </div>
 </div>
-<script src="js/reviews-data.js"></script>
-<script src="js/main.js"></script>
+<script src="js/reviews-data.js?v=20261207b"></script>
+<script src="js/main.js?v=20261207b"></script>
 </body>
 </html>

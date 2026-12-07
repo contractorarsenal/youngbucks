@@ -124,7 +124,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="preload" as="image" href="/assets/videos/posters/young-bucks-tree-service-hero-poster.avif" type="image/avif" media="(min-width: 641px)" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261207b">
 </head>
 <body>
 
@@ -282,6 +282,31 @@
   </div>
 </section>
 
+<!-- BEFORE / AFTER -->
+<section class="section ba-section">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow reveal">Before and After</span>
+      <h2 class="h2 reveal" data-d="1">See The Difference</h2>
+      <p class="lead reveal" data-d="2" style="margin-top:12px">Drag the divider to compare the two photos.</p>
+    </div>
+    <div class="ba reveal" id="ba" style="--split:50%">
+      <div class="layer before">
+        <img loading="lazy" src="https://github.com/user-attachments/assets/9a72a947-7eab-4552-9ad5-a89a47b9d93d" alt="Before: sloped yard with tall grass and shrubs">
+      </div>
+      <div class="layer after">
+        <img loading="lazy" src="https://github.com/user-attachments/assets/bc9666f5-7598-4067-8bfd-7f43bd11cfef" alt="After: sloped yard with lawn and stone landscaping">
+      </div>
+      <span class="tag l">Before</span>
+      <span class="tag r">After</span>
+      <div class="ba-divider"></div>
+      <div class="ba-handle" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5V7zm8 0v10l5-5-5-5z"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- TRUST + MEDIA -->
 <section class="trust-video">
   <div class="wrap trust-video-grid">
@@ -293,7 +318,7 @@
       <button type="button" class="btn btn-ink reveal" data-d="2" data-open-quote data-placement="trust_section">Request a Free Estimate</button>
     </div>
     <div class="trust-video-media reveal" data-d="1">
-      <img loading="lazy" src="https://github.com/user-attachments/assets/fcc5a66a-092c-4b57-abf0-4648fd089480" alt="Young Bucks fleet in Wenatchee, WA">
+      <picture><source type="image/avif" srcset="/assets/photos/young-bucks-service-truck-helicopter-field-480.avif 480w, /assets/photos/young-bucks-service-truck-helicopter-field-800.avif 800w, /assets/photos/young-bucks-service-truck-helicopter-field-1200.avif 1200w" sizes="(max-width: 1080px) 100vw, 50vw"><img loading="lazy" decoding="async" src="/assets/photos/young-bucks-service-truck-helicopter-field-800.jpg" width="800" height="1066" alt="Young Bucks service truck in a field" style="object-position:center 70%"></picture>
     </div>
   </div>
 </section>
@@ -348,96 +373,60 @@
   </div>
 </section>
 
-<!-- SEASONAL: primary service feature -->
-<div class="svc-feature reveal">
-  <div class="svc-feature-media"><picture><source type="image/avif" srcset="/assets/photos/young-bucks-tree-crew-residential-job-480.avif 480w, /assets/photos/young-bucks-tree-crew-residential-job-800.avif 800w, /assets/photos/young-bucks-tree-crew-residential-job-1200.avif 1200w" sizes="(max-width: 860px) 100vw, 50vw"><img src="/assets/photos/young-bucks-tree-crew-residential-job-800.jpg" width="800" height="1066" alt="Young Bucks tree crew on the lawn of a home during a tree job" loading="lazy" decoding="async" style="object-position:center 55%"></picture></div>
-  <div class="svc-feature-body">
-    <span class="eyebrow">Seasonal Priority</span>
-    <h2 class="h2">Tree Removal &amp; Trimming</h2>
-    <p>Overgrown limbs, hazardous leaners, and storm-damaged trees don't wait for a convenient time. Our crews handle trimming, pruning, full removals, and difficult-access work on tight lots, steep terrain, and trees near structures or power lines.</p>
-    <p>Cleanup is part of our process: brush can be chipped on site, and logs can be cut to rounds or hauled away, depending on your preference. Ask about cleanup terms when you get your estimate.</p>
-    <div class="contact-actions" style="justify-content:flex-start;margin-top:0">
-      <button type="button" class="btn btn-red" data-open-quote data-service="tree-removal" data-placement="svc_feature_tree">Request a Tree Estimate</button>
-      <a href="/tree-removal.html" class="btn btn-outline">Tree Services</a>
-    </div>
-  </div>
-</div>
-
-<!-- SEASONAL: secondary service feature -->
-<div class="svc-feature reverse reveal">
-  <div class="svc-feature-media"><img loading="lazy" src="https://github.com/user-attachments/assets/49abbbf9-63bb-4d49-95ce-c864d53a686d" alt="Dump truck unloading snow in a commercial lot"></div>
-  <div class="svc-feature-body alt">
-    <span class="eyebrow">Winter</span>
-    <h2 class="h2">Snow Removal</h2>
-    <p>Snow clearing, hauling, and de-icing. When there is no room left to stack snow, we load it and haul it away. Tell us the property and we will confirm whether we can take it on.</p>
-    <button type="button" class="btn btn-red" data-open-quote data-service="snow-removal" data-placement="svc_feature_snow">Request Snow Removal</button>
-  </div>
-</div>
-
-<div class="svc-feature reveal">
-  <div class="svc-feature-media"><img loading="lazy" src="https://github.com/user-attachments/assets/7fb22a98-61d4-4b22-86cc-2c9de3ee035a" alt="Landscaping and lawn maintenance by Young Bucks"></div>
-  <div class="svc-feature-body">
-    <span class="eyebrow">Year-Round</span>
-    <h2 class="h2">Landscaping</h2>
-    <p>Installation, cleanup, mowing and seasonal programs that keep a property sharp year-round, from new-build landscapes to ongoing maintenance for established yards.</p>
-    <button type="button" class="btn btn-red" data-open-quote data-service="landscaping" data-placement="svc_feature_landscaping">Request a Free Estimate</button>
-  </div>
-</div>
-
-<div class="svc-feature reverse reveal">
-  <div class="svc-feature-media"><img loading="lazy" src="assets/project-retaining-wall.jpeg" alt="Engineered boulder retaining wall built by Young Bucks in Wenatchee Heights"></div>
-  <div class="svc-feature-body alt">
-    <span class="eyebrow">Engineered to Hold</span>
-    <h2 class="h2">Retaining Walls</h2>
-    <p>Boulder and block walls engineered for drainage, load and Wenatchee's freeze-thaw cycles. Proper base, drainage aggregate and perforated pipe behind every wall — no exceptions.</p>
-    <button type="button" class="btn btn-red" data-open-quote data-service="retaining-wall" data-placement="svc_feature_walls">Request a Free Estimate</button>
-  </div>
-</div>
-
-<div class="svc-feature reveal">
-  <div class="svc-feature-media"><img loading="lazy" src="https://github.com/user-attachments/assets/9cdd9eda-8e2e-4cdb-8cad-3a068385e460" alt="Paver patio and hardscape project by Young Bucks"></div>
-  <div class="svc-feature-body">
-    <span class="eyebrow">Outdoor Living</span>
-    <h2 class="h2">Hardscapes &amp; Pavers</h2>
-    <p>Patios, walkways, stairs and outdoor living spaces built on proper base and drainage, so the surface stays level and locked for decades instead of years.</p>
-    <button type="button" class="btn btn-red" data-open-quote data-service="hardscaping" data-placement="svc_feature_hardscape">Request a Free Estimate</button>
-  </div>
-</div>
-
-<div class="svc-feature reverse reveal">
-  <div class="svc-feature-media"><img loading="lazy" src="https://github.com/user-attachments/assets/1cf65bac-8034-4b4c-a973-c5f52003df4d" alt="Sprinkler irrigation system serviced by Young Bucks"></div>
-  <div class="svc-feature-body alt">
-    <span class="eyebrow">Also Available</span>
-    <h2 class="h2">Irrigation &amp; Sprinkler Service</h2>
-    <p>New installs, repairs, controller upgrades, and seasonal blowouts. Water left in lines, valves, and heads can freeze, so a blowout clears it with compressed air before a hard freeze.</p>
-    <div class="contact-actions" style="justify-content:flex-start;margin-top:0">
-      <a href="irrigation.html" class="btn btn-outline">Irrigation</a>
-      <a href="sprinkler-winterization.html" class="btn btn-outline">Sprinkler Winterization</a>
-    </div>
-  </div>
-</div>
-
-<!-- BEFORE / AFTER -->
-<section class="section ba-section">
+<!-- SEASONAL: service cards (tree and snow first) -->
+<section class="section" style="padding-top:clamp(36px,4.5vw,56px)" aria-label="Services">
   <div class="wrap">
-    <div class="section-head center">
-      <span class="eyebrow reveal">Before and After</span>
-      <h2 class="h2 reveal" data-d="1">See The Difference</h2>
-      <p class="lead reveal" data-d="2" style="margin-top:12px">Drag the divider to compare the two photos.</p>
+    <div class="svc-cards svc-cards--2">
+<article class="svc-card svc-card--feature reveal">
+  <span class="media-frame"><picture><source type="image/avif" srcset="/assets/photos/young-bucks-tree-crew-residential-job-480.avif 480w, /assets/photos/young-bucks-tree-crew-residential-job-800.avif 800w, /assets/photos/young-bucks-tree-crew-residential-job-1200.avif 1200w" sizes="(max-width: 640px) 100vw, 50vw"><img src="/assets/photos/young-bucks-tree-crew-residential-job-800.jpg" width="800" height="1066" alt="Young Bucks tree crew on the lawn of a home during a tree job" loading="lazy" decoding="async" style="object-position:center 55%"></picture></span>
+  <div class="svc-card-body"><span class="eyebrow">Seasonal Priority</span>
+    <h3>Tree Removal &amp; Trimming</h3>
+    <p>Hazardous leaners, storm-damaged trees, trimming, and full removals on tight lots and steep ground. Brush can be chipped on site.</p>
+    <div class="svc-card-actions"><button type="button" class="btn btn-red btn-sm" data-open-quote data-service="tree-removal" data-placement="svc_card_tree">Request a Free Estimate</button><a href="/tree-removal.html" class="btn btn-outline btn-sm">Tree Services <span class="arr">&rarr;</span></a></div>
+  </div>
+</article>
+<article class="svc-card svc-card--feature reveal">
+  <span class="media-frame"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/49abbbf9-63bb-4d49-95ce-c864d53a686d" alt="Dump truck unloading snow in a commercial lot"></span>
+  <div class="svc-card-body"><span class="eyebrow">Winter</span>
+    <h3>Snow Removal</h3>
+    <p>Snow clearing, hauling, and de-icing. Tell us the property and we will confirm whether we can take it on.</p>
+    <div class="svc-card-actions"><button type="button" class="btn btn-red btn-sm" data-open-quote data-service="snow-removal" data-placement="svc_card_snow">Request Snow Removal</button><a href="/snow-removal.html" class="btn btn-outline btn-sm">Learn More <span class="arr">&rarr;</span></a></div>
+  </div>
+</article>
     </div>
-    <div class="ba reveal" id="ba" style="--split:50%">
-      <div class="layer before">
-        <img loading="lazy" src="https://github.com/user-attachments/assets/9a72a947-7eab-4552-9ad5-a89a47b9d93d" alt="Before: sloped yard with tall grass and shrubs">
-      </div>
-      <div class="layer after">
-        <img loading="lazy" src="https://github.com/user-attachments/assets/bc9666f5-7598-4067-8bfd-7f43bd11cfef" alt="After: sloped yard with lawn and stone landscaping">
-      </div>
-      <span class="tag l">Before</span>
-      <span class="tag r">After</span>
-      <div class="ba-divider"></div>
-      <div class="ba-handle" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5V7zm8 0v10l5-5-5-5z"/></svg>
-      </div>
+    <div class="svc-cards svc-cards--4" style="margin-top:clamp(18px,2.4vw,28px)">
+<article class="svc-card reveal">
+  <span class="media-frame"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/7fb22a98-61d4-4b22-86cc-2c9de3ee035a" alt="Mowed residential lawn"></span>
+  <div class="svc-card-body">
+    <h3>Landscaping</h3>
+    <p>Installation, cleanups, mowing, and seasonal programs for new and established yards.</p>
+    <div class="svc-card-actions"><a href="/landscaping.html" class="btn btn-outline btn-sm">Learn More <span class="arr">&rarr;</span></a></div>
+  </div>
+</article>
+<article class="svc-card reveal">
+  <span class="media-frame"><img loading="lazy" decoding="async" src="/assets/project-retaining-wall.jpeg" alt="Block retaining wall under construction beside a new home"></span>
+  <div class="svc-card-body">
+    <h3>Retaining Walls</h3>
+    <p>Boulder and block walls built with a proper base and drainage for freeze-thaw winters.</p>
+    <div class="svc-card-actions"><a href="/retaining-walls.html" class="btn btn-outline btn-sm">Learn More <span class="arr">&rarr;</span></a></div>
+  </div>
+</article>
+<article class="svc-card reveal">
+  <span class="media-frame"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/9cdd9eda-8e2e-4cdb-8cad-3a068385e460" alt="Paver patio and hardscape project"></span>
+  <div class="svc-card-body">
+    <h3>Hardscapes &amp; Pavers</h3>
+    <p>Patios, walkways, and stairs built on proper base and drainage so they stay level.</p>
+    <div class="svc-card-actions"><a href="/hardscapes-pavers.html" class="btn btn-outline btn-sm">Learn More <span class="arr">&rarr;</span></a></div>
+  </div>
+</article>
+<article class="svc-card reveal">
+  <span class="media-frame"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/1cf65bac-8034-4b4c-a973-c5f52003df4d" alt="Sprinkler irrigation system"></span>
+  <div class="svc-card-body">
+    <h3>Irrigation &amp; Sprinklers</h3>
+    <p>Installs, repairs, controller upgrades, and seasonal blowouts before a hard freeze.</p>
+    <div class="svc-card-actions"><a href="/irrigation.html" class="btn btn-outline btn-sm">Learn More <span class="arr">&rarr;</span></a></div>
+  </div>
+</article>
     </div>
   </div>
 </section>
@@ -598,7 +587,7 @@
   <div class="wrap media-form-grid">
     <div class="media-stack reveal">
       <div class="media-stack-item"><img loading="lazy" src="https://github.com/user-attachments/assets/98a691fb-b35a-4651-a296-1719781e2b38" alt="Young Bucks tree crew at work in Wenatchee"></div>
-      <div class="media-stack-item"><img loading="lazy" src="https://github.com/user-attachments/assets/9cdd9eda-8e2e-4cdb-8cad-3a068385e460" alt="Paver patio project completed by Young Bucks"></div>
+      <div class="media-stack-item"><img loading="lazy" src="https://github.com/user-attachments/assets/7448deab-3783-4a44-a392-8dac2b9a57ea" alt="Young Bucks crew on a job site"></div>
     </div>
     <div class="media-form-body reveal" data-d="1">
       <img loading="lazy" src="assets/logo.png" alt="Young Bucks Landscaping" class="brandmark">
@@ -683,9 +672,9 @@
   <div class="mosaic-cell"><picture><source type="image/avif" srcset="/assets/photos/young-bucks-chainsaws-tree-service-equipment-480.avif 480w, /assets/photos/young-bucks-chainsaws-tree-service-equipment-800.avif 800w, /assets/photos/young-bucks-chainsaws-tree-service-equipment-1200.avif 1200w" sizes="(max-width: 700px) 50vw, 17vw"><img src="/assets/photos/young-bucks-chainsaws-tree-service-equipment-800.jpg" width="800" height="1066" alt="Chainsaws set out on a lawn before tree work" loading="lazy" decoding="async"></picture></div>
   <div class="mosaic-cell"><img src="https://github.com/user-attachments/assets/12ed07de-90f2-48d2-a836-65a2a9186d2c" alt="Tree trimming by Young Bucks" loading="lazy"></div>
   <div class="mosaic-cell"><picture><source type="image/avif" srcset="/assets/photos/young-bucks-compact-loader-grapple-480.avif 480w, /assets/photos/young-bucks-compact-loader-grapple-800.avif 800w, /assets/photos/young-bucks-compact-loader-grapple-1200.avif 1200w" sizes="(max-width: 700px) 50vw, 17vw"><img src="/assets/photos/young-bucks-compact-loader-grapple-800.jpg" width="800" height="1066" alt="Compact loader with a grapple attachment on a residential lawn" loading="lazy" decoding="async"></picture></div>
-  <div class="mosaic-cell"><img src="assets/project-retaining-wall.jpeg" alt="Retaining wall built by Young Bucks" loading="lazy"></div>
+  <div class="mosaic-cell"><img src="https://github.com/user-attachments/assets/47e9149a-cc6c-4799-9afd-dc7f44db85bf" alt="Hardscape project by Young Bucks" loading="lazy"></div>
   <div class="mosaic-cell"><picture><source type="image/avif" srcset="/assets/photos/young-bucks-tree-crew-helicopter-480.avif 480w, /assets/photos/young-bucks-tree-crew-helicopter-800.avif 800w, /assets/photos/young-bucks-tree-crew-helicopter-1200.avif 1200w" sizes="(max-width: 700px) 50vw, 17vw"><img src="/assets/photos/young-bucks-tree-crew-helicopter-800.jpg" width="800" height="1066" alt="Young Bucks tree crew standing in front of a helicopter in a field" loading="lazy" decoding="async" style="object-position:center 62%"></picture></div>
-  <div class="mosaic-cell"><img src="https://github.com/user-attachments/assets/7fb22a98-61d4-4b22-86cc-2c9de3ee035a" alt="Landscaping and lawn care by Young Bucks" loading="lazy"></div>
+  <div class="mosaic-cell"><img src="https://github.com/user-attachments/assets/3485f987-e6ad-46d1-ba1e-0f49e13ecd6d" alt="Outdoor construction project by Young Bucks" loading="lazy"></div>
 </div>
 
 <!-- SERVICE AREAS -->
@@ -837,7 +826,7 @@
     {src:"https://github.com/user-attachments/assets/fcc5a66a-092c-4b57-abf0-4648fd089480", alt:"Young Bucks fleet", caption:"Young Bucks fleet — Wenatchee, WA"}
   ];
 </script>
-<script src="js/reviews-data.js"></script>
-<script src="js/main.js"></script>
+<script src="js/reviews-data.js?v=20261207b"></script>
+<script src="js/main.js?v=20261207b"></script>
 </body>
 </html>
