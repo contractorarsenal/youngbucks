@@ -167,24 +167,31 @@
     });
   });
 
-  /* --- scroll reveal --- */
+  /* --- scroll reveal: elements below the fold fade up once as they enter (CSS hides nothing without JS) --- */
   var revealEls=Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var vh0=window.innerHeight||document.documentElement.clientHeight;
-  revealEls.forEach(function(el){
-    if(el.getBoundingClientRect().top>vh0*0.85) el.classList.add("armed");
-  });
-  var armed=revealEls.filter(function(el){ return el.classList.contains("armed"); });
+  var armed=reduceMotion?[]:revealEls.filter(function(el){ return el.getBoundingClientRect().top>vh0*0.92; });
+  armed.forEach(function(el){ el.classList.add("armed"); });
   function checkReveal(){
     var vh=window.innerHeight||document.documentElement.clientHeight;
     for(var i=armed.length-1;i>=0;i--){
       var r=armed[i].getBoundingClientRect();
-      if(r.top<vh*0.9&&r.bottom>0){ armed[i].classList.add("in"); armed.splice(i,1); }
+      if(r.top<vh*0.92&&r.bottom>0){ armed[i].classList.add("in"); armed.splice(i,1); }
     }
   }
-  var ticking=false;
-  function onReveal(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ checkReveal(); ticking=false; }); } }
-  window.addEventListener("scroll",onReveal,{passive:true});
-  window.addEventListener("resize",onReveal);
+  function onReveal(){}
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+    },{rootMargin:"0px 0px -8% 0px",threshold:0.01});
+    armed.forEach(function(el){ io.observe(el); });
+  } else {
+    var ticking=false;
+    onReveal=function(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ checkReveal(); ticking=false; }); } };
+    window.addEventListener("scroll",onReveal,{passive:true});
+    window.addEventListener("resize",onReveal);
+  }
   window.addEventListener("load",checkReveal);
   checkReveal();
   setTimeout(checkReveal,200);

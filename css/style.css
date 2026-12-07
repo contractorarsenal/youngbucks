@@ -1111,3 +1111,81 @@ p{text-wrap:pretty}
 .notice-bar{background:var(--red);color:#fff;text-align:center;font-weight:700}
 .notice-bar p{max-width:72ch;margin:0 auto}
 .notice-bar a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+
+/* ============================================================
+   COMPOSITION 2026-12
+   Contained image/text rows, service cards, text-only rows,
+   quieter reveal motion. Replaces the full-bleed row rules above.
+   ============================================================ */
+/* contained image + text rows */
+.svc-feature{max-width:calc(var(--maxw) + 2*var(--pad));margin-inline:auto;padding-inline:var(--pad);
+  grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:center;min-height:0;
+  padding-block:clamp(40px,5.5vw,80px);background:transparent}
+.svc-feature.reverse{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.svc-feature+.svc-feature,.page-hero+.svc-feature,.emergency-bar+.svc-feature,.dark-feature+.svc-feature,.svc-feature+.dark-feature{margin-top:0}
+.svc-feature+.svc-feature{border-top:1px solid var(--line)}
+.svc-feature-media{aspect-ratio:4/3;min-height:0;align-self:center;border-radius:var(--r)}
+.svc-feature-media>img,.svc-feature-media picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.svc-feature-body,.svc-feature-body.alt{background:transparent;padding:0}
+@media (max-width:1080px){
+  .svc-feature,.svc-feature.reverse{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:clamp(36px,6vw,56px)}
+  .svc-feature-media{max-height:none}
+  .svc-feature-body{padding:0}
+}
+/* a row whose photo already appears on the page keeps its text only */
+.svc-feature--text{grid-template-columns:minmax(0,1fr)!important;max-width:calc(var(--maxw-narrow) + 2*var(--pad))}
+.svc-feature--text .svc-feature-body{border-left:3px solid var(--red);padding-left:clamp(20px,3vw,32px)}
+
+/* service cards */
+.svc-group{padding-block:var(--space-section)}
+.svc-group:nth-of-type(even){background:var(--warm-gray)}
+.svc-group .section-head{margin-bottom:clamp(28px,3.6vw,44px)}
+.svc-group-intro{max-width:var(--measure);color:var(--muted);font-family:var(--font-serif);font-size:clamp(15px,1.2vw,17px);line-height:1.7;margin-top:var(--space-head)}
+.svc-cards{display:grid;gap:clamp(18px,2.4vw,28px);grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.svc-cards--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.svc-cards--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.svc-cards--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1080px){.svc-cards--3,.svc-cards--4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.svc-cards--2,.svc-cards--3,.svc-cards--4{grid-template-columns:minmax(0,1fr)}}
+.svc-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  transition:border-color .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease)}
+.svc-card:hover{border-color:var(--line-2);transform:translateY(-3px);box-shadow:0 10px 26px rgba(17,17,17,.06)}
+.svc-card .media-frame{border-radius:0}
+.svc-card .media-frame img{transition:transform .6s var(--ease)}
+.svc-card:hover .media-frame img{transform:scale(1.03)}
+.svc-card-body{display:flex;flex-direction:column;gap:12px;padding:clamp(20px,2.4vw,28px);flex:1}
+.svc-card-body .eyebrow{font-size:11px}
+.svc-card-body h3{font-size:clamp(1.12rem,1.5vw,1.35rem);line-height:1.25}
+.svc-card-body p{color:var(--muted);line-height:1.65;flex:1}
+.svc-card-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.svc-card--feature .svc-card-body h3{font-size:clamp(1.3rem,2vw,1.7rem)}
+.svc-card--feature .media-frame{aspect-ratio:16/10}
+
+/* photo strip: contained, small gaps */
+.mosaic-strip{max-width:calc(var(--maxw) + 2*var(--pad));margin:var(--space-band) auto;padding-inline:var(--pad);gap:8px;background:transparent}
+.mosaic-cell{border-radius:var(--r)}
+
+/* before / after directly above "Local. Proven. Ready." */
+.ba-section+.trust-video{border-top:1px solid var(--line)}
+
+/* headers without breadcrumbs: every hero clears the fixed header itself */
+.page-hero--center .page-hero-inner{padding-top:calc(var(--header-h) + clamp(28px,4vw,56px));padding-bottom:clamp(44px,6vw,80px)}
+
+/* reveal motion: once, short, small; content is visible without JS */
+.reveal{transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1)}
+.reveal.armed{opacity:0;transform:translateY(16px)}
+.reveal.armed.in{opacity:1;transform:none}
+.reveal.armed[data-d="1"]{transition-delay:.07s}
+.reveal.armed[data-d="2"]{transition-delay:.14s}
+.reveal.armed[data-d="3"]{transition-delay:.21s}
+.svc-cards>.reveal.armed:nth-child(2){transition-delay:.07s}
+.svc-cards>.reveal.armed:nth-child(3){transition-delay:.14s}
+.svc-cards>.reveal.armed:nth-child(4){transition-delay:.21s}
+.svc-feature.reveal.armed .svc-feature-media{clip-path:inset(0 0 8% 0)}
+.svc-feature.reveal .svc-feature-media{transition:clip-path .6s cubic-bezier(.16,1,.3,1)}
+.svc-feature.reveal.armed.in .svc-feature-media{clip-path:inset(0)}
+@media (prefers-reduced-motion:reduce){
+  .reveal,.reveal.armed,.svc-feature.reveal .svc-feature-media{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
+  .svc-card,.svc-card .media-frame img{transition:none}
+  .svc-card:hover,.svc-card:hover .media-frame img{transform:none}
+}
