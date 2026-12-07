@@ -2,7 +2,7 @@
 
 Design and development rules for this site. They apply to every branch, worktree, and contributor, human or automated.
 
-This file is public: the site publishes the repository root as-is, so anything tracked here is served at `/DEVELOPMENT.md`. Keep client details, credentials, account names, internal notes, and machine-specific paths out of it. Private project notes belong in an untracked, git-ignored `CLAUDE.md`.
+This file is version-controlled but not published. The site deploys the repository root, so `_redirects` keeps internal files off the website (see section 12). Still keep client contact details, credentials, account names, and machine-specific paths out of it. Private project notes belong in an untracked, git-ignored `CLAUDE.md`.
 
 ## 1. Stack and workflow
 
@@ -143,6 +143,26 @@ Test what changed, not everything:
 - Run a mocked estimate submission for every button or form you touched: one lead on success, none on failure, correct service and category. Also test the popup and the hero video if shared JavaScript changed.
 - Static checks every time:
   - `js/main.js` parses, and every `href`, `src`, and `srcset` path resolves.
-  - All JSON-LD parses, and each page has one H1 and one canonical.
+  - All JSON-LD parses, and each page has one H1 and one canonical (`404.html` has no canonical by design).
   - No raw phone number or email address appears in page text, and no photo is repeated on a page.
 - A full every-page, every-width audit is not routine. Report plainly what was and was not checked.
+
+## 12. Publishing and internal files
+
+The site deploys the repository root as-is, so every tracked file would be public unless a rule removes it. Two files do that:
+
+- **`_redirects`** (Cloudflare Pages) sends internal files to the homepage with a 301. Cloudflare applies these rules before serving static files, and never publishes `_redirects` itself. Current rules:
+  - Every `*.md` file.
+  - Everything under `docs/`.
+  - `/.gitignore` and `/_config.yml`.
+- **`_config.yml`** keeps the same files out of the duplicate GitHub Pages build of this repository.
+
+Rules:
+
+- Internal documentation goes in a Markdown file (`*.md`) or under `docs/`. Never write it as `.html`, `.txt`, `.json`, or any other file type the site serves.
+- Keep the internal-file rules at the top of `_redirects`. Do not add a catch-all rule above them.
+- Never commit `CLAUDE.md`, `.env` files, credentials, or exports. They stay local and git-ignored.
+- After any change to `_redirects`, `_config.yml`, or the set of tracked non-page files, check the preview:
+  - Each internal path redirects and `/_redirects` returns 404.
+  - Pages, `sitemap.xml`, `robots.txt`, CSS, JS, and images still return 200.
+- After the change reaches production, run the same checks on the live domain.
