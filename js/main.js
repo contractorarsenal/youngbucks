@@ -62,6 +62,7 @@
     "sprinkler-blowout":"sprinkler-winterization","sprinkler blowout / winterization":"sprinkler-winterization",
     "tree-trimming":"tree-trimming","tree trimming":"tree-trimming",
     "tree-removal":"tree-removal","tree removal":"tree-removal",
+    "storm-tree":"emergency-tree-service","storm damage / emergency tree":"emergency-tree-service","storm damage / emergency tree work":"emergency-tree-service",
     "irrigation":"irrigation","irrigation repair":"irrigation",
     "landscaping":"landscaping",
     "lawn-maintenance":"lawn-maintenance","lawn maintenance":"lawn-maintenance",
@@ -522,23 +523,24 @@
      season still needs a manual HTML edit at the <!-- SEASONAL -->
      comment anchors in each page — this object does not (and can't)
      rewrite markup on its own. */
-  var YB_SEASON={ primary:"sprinkler-blowout", secondary:"tree-trimming" };
+  var YB_SEASON={ primary:"tree-removal", secondary:"snow-removal" };
 
   /* ============================================================
      QUOTE MODAL  (5-step wizard, shared by every "Get a Free
      Estimate" CTA sitewide)
      ============================================================ */
   var QM_SERVICES=[
-    {id:"sprinkler-blowout",label:"Sprinkler Blowout"},
-    {id:"tree-trimming",label:"Tree Trimming"},
     {id:"tree-removal",label:"Tree Removal"},
-    {id:"irrigation",label:"Irrigation"},
+    {id:"storm-tree",label:"Storm Damage / Emergency Tree"},
+    {id:"tree-trimming",label:"Tree Trimming"},
+    {id:"snow-removal",label:"Snow Removal"},
+    {id:"commercial",label:"Commercial Maintenance"},
     {id:"landscaping",label:"Landscaping"},
     {id:"lawn-maintenance",label:"Lawn Maintenance"},
     {id:"retaining-wall",label:"Retaining Wall"},
     {id:"hardscaping",label:"Hardscaping"},
-    {id:"snow-removal",label:"Snow Removal"},
-    {id:"commercial",label:"Commercial Maintenance"},
+    {id:"irrigation",label:"Irrigation"},
+    {id:"sprinkler-blowout",label:"Sprinkler Blowout"},
     {id:"not-sure",label:"Not Sure Yet"}
   ];
   var QM_TIMELINES=[
@@ -836,8 +838,21 @@
      PROMOTIONAL POPUP
      ============================================================ */
   var PROMO_KEY="youngBucks.promoPopupDismissed";
-  function promoDismissed(){ try{ return sessionStorage.getItem(PROMO_KEY)==="1"; }catch(e){ return false; } }
-  function setPromoDismissed(){ try{ sessionStorage.setItem(PROMO_KEY,"1"); }catch(e){} }
+  /* a dismissal (or a click on one of its buttons) is remembered in this browser for 30 days */
+  var PROMO_QUIET_MS=30*24*60*60*1000;
+  /* phones: the popup opens there too (Jay, 2026-12-07) */
+  var PROMO_ON_PHONES=true;
+  function promoDismissed(){
+    try{
+      var t=parseInt(localStorage.getItem(PROMO_KEY)||"0",10);
+      if(t&&(Date.now()-t)<PROMO_QUIET_MS) return true;
+      return sessionStorage.getItem(PROMO_KEY)==="1";
+    }catch(e){ return false; }
+  }
+  function setPromoDismissed(){
+    try{ sessionStorage.setItem(PROMO_KEY,"1"); }catch(e){}
+    try{ localStorage.setItem(PROMO_KEY,String(Date.now())); }catch(e){}
+  }
   function closePromo(){
     var pb=document.getElementById("promoBackdrop");
     if(pb) pb.classList.remove("open");
@@ -856,9 +871,9 @@
     function shownThisVisit(){ try{ return sessionStorage.getItem(SHOWN_KEY)==="1"; }catch(e){ return false; } }
     function markShownThisVisit(){ try{ sessionStorage.setItem(SHOWN_KEY,"1"); }catch(e){} }
     /* phones: no automatic popup, so testimonials and content stay clear */
-    var isPhone=window.matchMedia&&window.matchMedia("(max-width: 640px)").matches;
+    var isPhone=!PROMO_ON_PHONES&&window.matchMedia&&window.matchMedia("(max-width: 640px)").matches;
     function videoPlaying(){
-      return [].some.call(document.querySelectorAll("video"),function(v){ return !v.paused&&!v.ended; });
+      return [].some.call(document.querySelectorAll("video:not(.hero-bg-video)"),function(v){ return !v.paused&&!v.ended; });
     }
     function show(){
       /* never over the quote modal, an active form submission, or a phone screen */
@@ -867,7 +882,7 @@
       if(window.__qmIsOpen||window.__ybFormBusy){ setTimeout(show,3000); return; }
       if(videoPlaying()){
         /* wait for playback to stop, then try again */
-        [].forEach.call(document.querySelectorAll("video"),function(v){
+        [].forEach.call(document.querySelectorAll("video:not(.hero-bg-video)"),function(v){
           v.addEventListener("pause",function(){ setTimeout(show,400); },{once:true});
           v.addEventListener("ended",function(){ setTimeout(show,400); },{once:true});
         });
@@ -877,6 +892,7 @@
       markShownThisVisit();
       backdrop.classList.add("open");
       backdrop.setAttribute("aria-hidden","false");
+      track("promo_view",{page_path:location.pathname,promo:"winter_tree_safety"});
       trackClarity("promo_shown");
     }
     /* opening the quote modal closes the popup without saving a dismissal */
@@ -888,15 +904,17 @@
     },true);
     /* if a video starts while the popup is open, close it without persisting a dismissal */
     document.addEventListener("play",function(e){
-      if(e.target&&e.target.tagName==="VIDEO"&&backdrop.classList.contains("open")){
+      if(e.target&&e.target.tagName==="VIDEO"&&!e.target.classList.contains("hero-bg-video")&&backdrop.classList.contains("open")){
         backdrop.classList.remove("open");
         backdrop.setAttribute("aria-hidden","true");
       }
     },true);
-    function dismiss(){
+    function dismiss(reason){
+      var wasOpen=backdrop.classList.contains("open");
       backdrop.classList.remove("open");
       backdrop.setAttribute("aria-hidden","true");
       setPromoDismissed();
+      if(wasOpen&&typeof reason==="string") track("promo_dismiss",{page_path:location.pathname,promo:"winter_tree_safety",method:reason});
     }
 
     var delay=12000+Math.random()*6000;
@@ -912,18 +930,51 @@
     }
     window.addEventListener("scroll",onScrollTrigger,{passive:true});
 
-    if(closeBtn) closeBtn.addEventListener("click",dismiss);
-    if(dismissBtn) dismissBtn.addEventListener("click",dismiss);
-    backdrop.addEventListener("mousedown",function(e){ if(e.target===backdrop) dismiss(); });
+    if(closeBtn) closeBtn.addEventListener("click",function(){ dismiss("close_button"); });
+    if(dismissBtn) dismissBtn.addEventListener("click",function(){ dismiss("no_thanks"); });
+    backdrop.addEventListener("mousedown",function(e){ if(e.target===backdrop) dismiss("backdrop"); });
     document.addEventListener("keydown",function(e){
-      if(e.key==="Escape"&&backdrop.classList.contains("open")) dismiss();
+      if(e.key==="Escape"&&backdrop.classList.contains("open")) dismiss("escape");
     });
     if(scheduleBtn){
       scheduleBtn.addEventListener("click",function(){
+        track("promo_cta_click",{page_path:location.pathname,promo:"winter_tree_safety",cta:"estimate"});
         dismiss();
         if(window.YB_openQuoteModal) window.YB_openQuoteModal(YB_SEASON.primary);
       });
     }
+    /* the call button is counted once, as click_to_call (placement promo_popup), by the shared phone handler */
+    [].forEach.call(backdrop.querySelectorAll("[data-promo-cta]"),function(el){
+      el.addEventListener("click",function(){
+        track("promo_cta_click",{page_path:location.pathname,promo:"winter_tree_safety",cta:el.getAttribute("data-promo-cta")});
+        setPromoDismissed();
+      });
+    });
+  })();
+
+  /* ============================================================
+     HERO BACKGROUND VIDEO
+     The poster image is the first paint. The video file is only
+     requested on wider screens with motion allowed and no data
+     saver or slow connection, so phones keep the still photo.
+     ============================================================ */
+  (function initHeroVideo(){
+    var v=document.querySelector("video.hero-bg-video[data-src]");
+    if(!v) return;
+    var mm=window.matchMedia;
+    if(mm&&mm("(prefers-reduced-motion: reduce)").matches) return;
+    if(mm&&mm("(max-width: 640px)").matches) return;
+    var c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+    if(c&&(c.saveData||/(^|-)2g$|^3g$/.test(c.effectiveType||""))) return;
+    function start(){
+      v.muted=true;
+      v.src=v.getAttribute("data-src");
+      v.addEventListener("playing",function(){ v.classList.add("is-playing"); },{once:true});
+      var p=v.play();
+      if(p&&p.catch) p.catch(function(){ /* autoplay refused: the poster stays */ });
+    }
+    if(document.readyState==="complete") start();
+    else window.addEventListener("load",start,{once:true});
   })();
 
   /* ============================================================
@@ -1031,6 +1082,7 @@
   /* --- click-to-call / email tracking --- */
   function placementFor(el){
     if(el.closest(".mobile-cta-bar")) return "mobile_bar";
+    if(el.closest(".promo-modal")) return "promo_popup";
     if(el.closest(".fab")) return "floating_button";
     if(el.closest(".nav")) return "header";
     if(el.closest(".page-hero")) return "hero";
