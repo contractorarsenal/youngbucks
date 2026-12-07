@@ -1189,3 +1189,63 @@ p{text-wrap:pretty}
   .svc-card,.svc-card .media-frame img{transition:none}
   .svc-card:hover,.svc-card:hover .media-frame img{transform:none}
 }
+
+/* ============================================================
+   QC 2026-12
+   ============================================================ */
+/* ROOT CAUSE FIX: an image inside <picture> is absolutely positioned
+   (rule above), so its frame must be the containing block. The circle
+   frame was position:static, so the photo was sized against the card while
+   the reveal transform was active and against the whole viewport once the
+   transform ended (giant photo under the header, blank circle). Every frame
+   that holds an absolutely positioned photo is now positioned itself. */
+.circle-value-photo,.media-frame,.svc-feature-media,.dark-feature-media,.mosaic-cell,.trust-video-media,.promo-photo,.page-hero-media{position:relative}
+.page-hero-media{position:absolute}
+
+/* reveal: short, small, never on containers that hold photos */
+.reveal{transition:opacity .3s ease-out,transform .3s ease-out}
+.reveal.armed{opacity:0;transform:translateY(8px)}
+.reveal.armed.in{opacity:1;transform:none}
+.reveal.armed[data-d],.svc-cards>.reveal.armed{transition-delay:0s!important}
+.reveal.armed:has(img,picture,video){transform:none}
+.svc-feature.reveal.armed .svc-feature-media,.svc-feature.reveal .svc-feature-media{clip-path:none;transition:none}
+
+/* logo about 20% larger without a taller bar */
+.nav{padding-block:12px}
+.nav.scrolled{padding-block:9px}
+.nav-logo-img{height:clamp(56px,5.8vw,72px)}
+:root{--header-h:calc(clamp(56px,5.8vw,72px) + 25px)}
+
+/* compact sections for short content */
+.section-compact{padding-block:var(--space-band)}
+.split-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:start}
+@media (max-width:860px){.split-2{grid-template-columns:minmax(0,1fr)}}
+.info-panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3vw,34px)}
+.info-panel h2,.info-panel h3{font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.25;margin:10px 0 14px}
+.info-panel p{color:var(--muted);line-height:1.7}
+.info-panel p+p{margin-top:12px}
+.check-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.check-list li{position:relative;padding-left:26px;line-height:1.6}
+.check-list li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:6px;border-left:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(-45deg)}
+.svc-feature-body h3{font-size:clamp(1.05rem,1.4vw,1.2rem);margin:18px 0 6px}
+
+/* homepage storm-prep section */
+.season-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:start}
+@media (max-width:1080px){.season-split{grid-template-columns:minmax(0,1fr)}}
+.season-copy p{color:var(--muted);line-height:1.7;margin-bottom:16px}
+.season-copy .check-list{margin-bottom:var(--space-cta)}
+
+/* service areas: compact location cards */
+.area-cards{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1080px){.area-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.area-cards{grid-template-columns:minmax(0,1fr)}}
+.area-card{display:flex;flex-direction:column;gap:8px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s ease-out}
+.area-card:hover{border-color:var(--ink)}
+.area-card h3{font-size:1.15rem}
+.area-card p{color:var(--muted);font-size:14.5px;line-height:1.55;flex:1}
+.area-card .text-link{align-self:flex-start;font-size:13px}
+.area-group+.area-group{margin-top:clamp(28px,3.6vw,44px)}
+.area-group h2{font-size:clamp(1.2rem,1.8vw,1.5rem);margin-bottom:16px}
+.services-columns{columns:2;column-gap:32px;list-style:none;padding:0}
+.services-columns li{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--line)}
+@media (max-width:640px){.services-columns{columns:1}}
