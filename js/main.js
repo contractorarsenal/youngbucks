@@ -69,15 +69,17 @@
     "retaining-wall":"retaining-walls","retaining wall":"retaining-walls",
     "hardscaping":"hardscapes-pavers",
     "snow-removal":"snow-removal","snow removal":"snow-removal",
+    "snow-commercial":"snow-removal","commercial snow & ice management":"snow-removal",
     "commercial":"commercial-property-maintenance","commercial property maintenance":"commercial-property-maintenance",
     "not-sure":"not-sure","other / not sure":"not-sure"
   };
   var LEAD_AREA_PAGES=["wenatchee","east-wenatchee","cashmere","leavenworth","ephrata","chelan","manson","moses-lake"];
-  function leadParams(formType,serviceValue){
-    var p={form_type:formType,source_page:location.pathname};
+  function leadParams(formType,serviceValue,sourcePage){
+    var src=sourcePage||location.pathname;
+    var p={form_type:formType,source_page:src};
     var cat=LEAD_SERVICE_CATEGORY[String(serviceValue||"").trim().toLowerCase()];
     if(cat) p.service_category=cat;
-    var m=location.pathname.match(/^\/service-areas\/([a-z-]+?)(?:\.html)?\/?$/);
+    var m=src.match(/^\/service-areas\/([a-z-]+?)(?:\.html)?\/?$/);
     if(m && LEAD_AREA_PAGES.indexOf(m[1])>=0) p.service_area_page=m[1];
     return p;
   }
@@ -859,7 +861,7 @@
   /* a dismissal (or a click on one of its buttons) is remembered in this browser for 30 days */
   var PROMO_QUIET_MS=30*24*60*60*1000;
   /* phones: the popup opens there too (Jay, 2026-12-07) */
-  var PROMO_ON_PHONES=true;
+  var PROMO_ON_PHONES=false;
   function promoDismissed(){
     try{
       var t=parseInt(localStorage.getItem(PROMO_KEY)||"0",10);
@@ -913,9 +915,9 @@
       track("promo_view",{page_path:location.pathname,promo:"winter_tree_safety"});
       trackClarity("promo_shown");
     }
-    /* opening the quote modal closes the popup without saving a dismissal */
+    /* following an estimate link closes the popup without saving a dismissal */
     document.addEventListener("click",function(e){
-      if(e.target&&e.target.closest&&e.target.closest("[data-open-quote]")&&backdrop.classList.contains("open")){
+      if(e.target&&e.target.closest&&e.target.closest("[data-estimate-link]")&&backdrop.classList.contains("open")){
         backdrop.classList.remove("open");
         backdrop.setAttribute("aria-hidden","true");
       }
@@ -955,10 +957,11 @@
       if(e.key==="Escape"&&backdrop.classList.contains("open")) dismiss("escape");
     });
     if(scheduleBtn){
+      /* a real link to /contact#estimate; the season's service and this page ride along for attribution */
+      scheduleBtn.setAttribute("href",estimateHref(YB_SEASON.primary,"promo_popup"));
       scheduleBtn.addEventListener("click",function(){
         track("promo_cta_click",{page_path:location.pathname,promo:"winter_tree_safety",cta:"estimate"});
         dismiss();
-        if(window.YB_openQuoteModal) window.YB_openQuoteModal(YB_SEASON.primary);
       });
     }
     /* the call button is counted once, as click_to_call (placement promo_popup), by the shared phone handler */
@@ -1022,6 +1025,60 @@
     });
   })();
 
+
+  /* ============================================================
+     ESTIMATE LINKS → /contact#estimate (one short form)
+     Buttons are real links, so they work without JavaScript. Here we add the
+     page the visitor came from (src) and the button placement (cta) for
+     attribution, and on the contact page we scroll to the form instead.
+     ============================================================ */
+  var EST_LABELS={"tree-removal":"Tree Removal","storm-tree":"Storm Damage / Emergency Tree Work","tree-trimming":"Tree Trimming",
+    "snow-removal":"Snow Removal","snow-commercial":"Commercial Snow & Ice Management","commercial":"Commercial Property Maintenance",
+    "landscaping":"Landscaping","lawn-maintenance":"Lawn Maintenance","retaining-wall":"Retaining Wall","hardscaping":"Hardscaping",
+    "irrigation":"Irrigation Repair","sprinkler-blowout":"Sprinkler Blowout / Winterization","not-sure":"Other / Not Sure"};
+  function estimateHref(service,placement){
+    var q=[];
+    if(service) q.push("service="+encodeURIComponent(service));
+    q.push("src="+encodeURIComponent(location.pathname));
+    if(placement) q.push("cta="+encodeURIComponent(placement));
+    return "/contact?"+q.join("&")+"#estimate";
+  }
+  function prefillEstimate(form,service,src,cta){
+    if(!form) return;
+    var sel=form.querySelector("[name=service]");
+    if(sel&&service&&EST_LABELS[service]){
+      for(var i=0;i<sel.options.length;i++){ if(sel.options[i].text===EST_LABELS[service]){ sel.selectedIndex=i; break; } }
+    }
+    var sp=form.querySelector("[name=source_page]");
+    if(sp&&src) sp.value=src;
+    if(cta) form.setAttribute("data-cta",cta);
+  }
+  var estForm=document.querySelector("#estimate .estimate-form");
+  if(estForm){
+    var qs=new URLSearchParams(location.search);
+    var refPath="";
+    try{ var r=document.referrer?new URL(document.referrer):null; if(r&&r.host===location.host) refPath=r.pathname; }catch(e){}
+    var srcParam=qs.get("src");
+    var srcPath=(srcParam&&srcParam.charAt(0)==="/")?srcParam:(refPath||location.pathname);
+    prefillEstimate(estForm,qs.get("service")||"",srcPath,qs.get("cta")||"");
+  }
+  document.addEventListener("click",function(e){
+    var a=e.target&&e.target.closest?e.target.closest("[data-estimate-link]"):null;
+    if(!a) return;
+    var svc=a.getAttribute("data-service")||"", pl=a.getAttribute("data-placement")||"unknown";
+    track("service_cta_click",{page_path:location.pathname,placement:pl});
+    if(estForm){
+      e.preventDefault();
+      prefillEstimate(estForm,svc,location.pathname,pl);
+      var anchor=document.getElementById("estimate");
+      if(anchor) anchor.scrollIntoView({behavior:"smooth",block:"start"});
+      var nameEl=estForm.querySelector("[name=name]");
+      if(nameEl) setTimeout(function(){ try{ nameEl.focus({preventScroll:true}); }catch(err){ nameEl.focus(); } },450);
+      return;
+    }
+    a.setAttribute("href",estimateHref(svc,pl));
+  },true);
+
   /* --- Web3Forms AJAX submit (contact page + homepage consultation form) --- */
   var contactForms=document.querySelectorAll(".w3f-form");
   contactForms.forEach(function(form){
@@ -1054,9 +1111,18 @@
         errEl.textContent="Please add a phone number or an email address so we can reach you.";
         errEl.hidden=false;
         if(phoneEl){ phoneEl.setAttribute("aria-invalid","true"); phoneEl.focus(); }
+        track("form_error",{page_path:location.pathname,form_type:form.getAttribute("data-form-type")||"contact",reason:"missing_contact"});
         return;
       }
       if(phoneEl) phoneEl.removeAttribute("aria-invalid");
+      /* one visible name field; the lead email and CRM still receive first_name / last_name */
+      var fullEl=form.querySelector("[name=name]");
+      if(fullEl){
+        var parts=fullEl.value.trim().split(/\s+/);
+        var fn=form.querySelector("[name=first_name]"), ln=form.querySelector("[name=last_name]");
+        if(fn) fn.value=parts.shift()||"";
+        if(ln) ln.value=parts.join(" ");
+      }
       submittingForm=true;
       window.__ybFormBusy=true;
       errEl.hidden=true;
@@ -1074,17 +1140,21 @@
         window.__ybFormBusy=false;
         if(data && data.success){
           form.style.display="none";
-          if(success) success.hidden=false;
+          if(success){ success.hidden=false; try{ success.focus({preventScroll:true}); }catch(err){} success.scrollIntoView({block:"center"}); }
           if(!leadSent){
             leadSent=true;
             var svcEl=form.querySelector("[name=service]");
-            track("generate_lead",Object.assign({page_path:location.pathname},leadParams("contact",svcEl?svcEl.value:"")));
+            var srcEl=form.querySelector("[name=source_page]");
+            var lp=leadParams(form.getAttribute("data-form-type")||"contact",svcEl?svcEl.value:"",srcEl&&srcEl.value?srcEl.value:"");
+            if(form.getAttribute("data-cta")) lp.cta_placement=form.getAttribute("data-cta");
+            track("generate_lead",Object.assign({page_path:location.pathname},lp));
           }
           trackClarity("quote_submit");
         } else {
           if(btn){ btn.disabled=false; btn.innerHTML=btnDefaultLabel; }
           errEl.innerHTML='We couldn\'t send your request. Please try again or <a href="tel:+15094705684" aria-label="Call Young Bucks Landscaping" style="color:var(--red-dark);font-weight:700;text-decoration:underline">Call Now</a>.';
           errEl.hidden=false;
+          track("form_error",{page_path:location.pathname,form_type:form.getAttribute("data-form-type")||"contact",reason:"send_failed"});
         }
       })
       .catch(function(){
@@ -1093,6 +1163,7 @@
         if(btn){ btn.disabled=false; btn.innerHTML=btnDefaultLabel; }
         errEl.innerHTML='Unable to send. Please check your connection and try again, or <a href="tel:+15094705684" aria-label="Call Young Bucks Landscaping" style="color:var(--red-dark);font-weight:700;text-decoration:underline">Call Now</a>.';
         errEl.hidden=false;
+        track("form_error",{page_path:location.pathname,form_type:form.getAttribute("data-form-type")||"contact",reason:"network"});
       });
     });
   });
@@ -1127,7 +1198,7 @@
     bar.className="mobile-cta-bar";
     bar.innerHTML=
       '<a href="tel:+15094705684" aria-label="Call Young Bucks Landscaping" class="mcb-call">Call Now</a>'+
-      '<button type="button" class="mcb-quote" data-open-quote data-placement="mobile_bar">Get Free Estimate</button>';
+      '<a href="/contact#estimate" class="mcb-quote" data-estimate-link data-placement="mobile_bar">Get Free Estimate</a>';
     document.body.appendChild(bar);
     bar.querySelectorAll('a[href^="tel:"]').forEach(function(a){
       a.addEventListener("click",function(){
@@ -1135,12 +1206,10 @@
         trackClarity("phone_click");
       });
     });
-    bar.querySelector(".mcb-quote").addEventListener("click",function(e){
-      e.preventDefault();
-      /* carry the page's service (set on the floating/menu quote button) into the form */
-      var pageBtn=document.querySelector('#fab [data-open-quote][data-service]')||document.querySelector('[data-open-quote][data-service][data-placement="mobile_menu"]');
-      if(window.YB_openQuoteModal) window.YB_openQuoteModal(pageBtn?pageBtn.getAttribute("data-service"):"");
-    });
+    /* carry the page's service (set on the floating/menu estimate link) into the form */
+    var pageLink=document.querySelector('#fab [data-estimate-link][data-service]')||document.querySelector('[data-estimate-link][data-service][data-placement="mobile_menu"]');
+    var barQuote=bar.querySelector(".mcb-quote");
+    if(pageLink){ barQuote.setAttribute("data-service",pageLink.getAttribute("data-service")); barQuote.setAttribute("href","/contact?service="+encodeURIComponent(pageLink.getAttribute("data-service"))+"#estimate"); }
   }
 
   /* --- year stamp --- */
