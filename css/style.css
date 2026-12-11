@@ -1249,3 +1249,21 @@ p{text-wrap:pretty}
 .services-columns{columns:2;column-gap:32px;list-style:none;padding:0}
 .services-columns li{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--line)}
 @media (max-width:640px){.services-columns{columns:1}}
+
+/* ============ ESTIMATE FORM 2026-12: one short form on /contact#estimate ============ */
+#estimate{scroll-margin-top:calc(var(--header-h) + 16px)}
+.estimate-form .field-group{margin-bottom:14px}
+.estimate-form .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.estimate-form .field-row{grid-template-columns:1fr;gap:0}}
+.estimate-form input,.estimate-form select,.estimate-form textarea{font-size:16px}  /* 16px stops iOS zooming into fields */
+.estimate-form .field-hint{display:block;margin:-6px 0 14px;font-size:13px;color:var(--muted)}
+.estimate-form .optional{font-weight:400;color:var(--muted)}
+.estimate-form textarea{min-height:88px}
+.estimate-form .field-note{margin-top:12px;text-align:center;font-size:13.5px;color:var(--muted)}
+.estimate-form [aria-invalid="true"]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.form-success{text-align:center;padding:24px 4px}
+.form-success h3{margin-bottom:10px;font-size:clamp(1.2rem,2vw,1.45rem);line-height:1.3}
+.form-success p{color:var(--muted);line-height:1.6}
+.form-success:focus{outline:none}
+a.btn{text-decoration:none}
+.mobile-cta-bar a.mcb-quote{display:flex;align-items:center;justify-content:center}
