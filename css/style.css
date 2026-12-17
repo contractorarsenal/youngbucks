@@ -1267,3 +1267,16 @@ p{text-wrap:pretty}
 .form-success:focus{outline:none}
 a.btn{text-decoration:none}
 .mobile-cta-bar a.mcb-quote{display:flex;align-items:center;justify-content:center}
+
+/* ============ STEP LIST 2026-12 (tree pruning estimate) ============ */
+.step-list{list-style:none;counter-reset:step;padding:0;margin:0;display:grid;gap:14px}
+.step-list li{counter-increment:step;position:relative;padding-left:48px;line-height:1.6}
+.step-list li::before{content:counter(step);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.util-left{gap:14px}
+/* eight nav links (Tree Pruning added): keep one row from 1081px up */
+.nav-link{white-space:nowrap}
+@media (min-width:1280px) and (max-width:1439px){.nav-links{gap:20px}}
+@media (min-width:1081px) and (max-width:1279px){.nav-links{gap:14px}}
+/* homepage winter cards: one column on phones (buttons were clipped two-up at 375-390px) */
+@media (max-width:560px){#winter .season-grid{grid-template-columns:minmax(0,1fr)!important}}
+.svc-feature-body .check-list+p,.info-panel .check-list+p{margin-top:14px}
