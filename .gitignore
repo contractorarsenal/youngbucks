@@ -4,3 +4,15 @@ node_modules/
 
 # Private project instructions (local only; not published)
 CLAUDE.md
+
+# Internal documentation, reports, drafts and originals never belong in this public website repo.
+# The whole repo root is deployed by Cloudflare Pages, so anything committed is published.
+# Keep them in the private Youngbucks-media workspace (internal-docs/, internal-seo-*/, originals).
+docs/
+internal/
+*.md
+*.docx
+*.pdf
+*.heic
+*.HEIC
+*.psd
