@@ -1,0 +1,7 @@
+# Repository files that are not part of the website.
+# Cloudflare Pages applies these before serving static files, and does not publish this file.
+# Keep these rules first. See DEVELOPMENT.md "Publishing and internal files".
+/*.md        /  301
+/docs/*      /  301
+/.gitignore  /  301
+/_config.yml /  301
