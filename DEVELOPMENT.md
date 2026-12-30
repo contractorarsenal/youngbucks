@@ -91,6 +91,8 @@ When a button moves or is renamed, keep its `data-service`, give it a sensible `
 - An estimate counts as a lead only after the form provider confirms success. Failed and network-error submissions record nothing.
 - Test forms with a mocked `fetch` and obvious fake data. Never send a real test submission without the site owner's approval.
 - New pages need a unique title and description, a clean canonical (`https://www.youngbuckslandscapingllc.com/<slug>`, no `.html`, no trailing slash), a sitemap entry, and matching structured data.
+- Internal links use the same clean form as the canonical (`/snow-removal`, `/service-areas/wenatchee`, `/` for home), never `.html`. A `.html` link costs every visitor and crawler a 308 redirect.
+- Legacy URLs from the old site are 301-redirected in `_redirects`. Add new ones there, pointing straight at the final clean URL (no chains).
 
 ## 9. Marketing priorities
 
