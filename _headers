@@ -1,0 +1,5 @@
+# Cloudflare Pages response headers. Not published as a file.
+# The project's pages.dev hostname serves a full copy of the site. Keep it out of search;
+# the canonical site is https://www.youngbuckslandscapingllc.com (canonical tags already point there).
+https://youngbucks.pages.dev/*
+  X-Robots-Tag: noindex

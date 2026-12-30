@@ -1,0 +1,9 @@
+# GitHub Pages (Jekyll) settings for the duplicate github.io build of this repository.
+# Keep internal documentation out of that build. Cloudflare Pages ignores this file's settings.
+exclude:
+  - "*.md"
+  - DEVELOPMENT.md
+  - README.md
+  - docs
+  - CLAUDE.md
+  - AGENTS.md

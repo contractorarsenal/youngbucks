@@ -1,0 +1,19 @@
+# Repository files that are not part of the website.
+# Cloudflare Pages applies these before serving static files, and does not publish this file.
+# Keep these rules first. See DEVELOPMENT.md "Publishing and internal files".
+/*.md        /  301
+/docs/*      /  301
+/.gitignore  /  301
+/_config.yml /  301
+
+# Legacy URLs from the previous website (Search Console 404s, Dec 2026): 301 to the closest current page.
+/home                /                    301
+/home/               /                    301
+/treemaintenance     /tree-trimming       301
+/treemaintenance/    /tree-trimming       301
+/about-us            /about               301
+/about-us/           /about               301
+/snowremoval         /snow-removal        301
+/snowremoval/        /snow-removal        301
+/lawncare            /lawn-maintenance    301
+/lawncare/           /lawn-maintenance    301

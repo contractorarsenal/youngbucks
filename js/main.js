@@ -163,7 +163,7 @@
     if(scrim) scrim.addEventListener("click",closeDrawer);
     var dc=document.getElementById("drawerClose");
     if(dc) dc.addEventListener("click",closeDrawer);
-    drawer.querySelectorAll("a[href^='#'],a[href$='.html']").forEach(function(a){
+    drawer.querySelectorAll("a[href^='#'],a[href^='/']").forEach(function(a){
       a.addEventListener("click",closeDrawer);
     });
   }
