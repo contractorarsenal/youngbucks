@@ -543,7 +543,7 @@
      season still needs a manual HTML edit at the <!-- SEASONAL -->
      comment anchors in each page — this object does not (and can't)
      rewrite markup on its own. */
-  var YB_SEASON={ primary:"tree-removal", secondary:"snow-removal" };
+  var YB_SEASON={ primary:"tree-trimming", secondary:"snow-commercial" };
 
   /* ============================================================
      QUOTE MODAL  (5-step wizard, shared by every "Get a Free
