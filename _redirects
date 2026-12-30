@@ -1,6 +1,6 @@
 # Repository files that are not part of the website.
 # Cloudflare Pages applies these before serving static files, and does not publish this file.
-# Keep these rules first. See DEVELOPMENT.md "Publishing and internal files".
+# Keep these rules first. Internal files should never be committed (see .gitignore); these rules are a second line of defense.
 /*.md        /  301
 /docs/*      /  301
 /.gitignore  /  301

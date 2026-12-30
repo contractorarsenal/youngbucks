@@ -1356,3 +1356,91 @@ a.btn{text-decoration:none}
   .rv-grid--home .rv-card:nth-child(n+5){display:flex}
   .rv-actions .btn{flex:1 1 100%}
 }
+
+/* ============================================================
+   REDESIGN D1 (2026-12-31): trust strip, unified services section,
+   compact service cards, Google reviews header, estimate CTA band,
+   consistent rounded corners on media blocks.
+   ============================================================ */
+.ba,.fs-frame,.season-card,.media-stack-item,.trust-video-media,.areas-band,.faq-deep-item .faq-deep-a-inner{border-radius:var(--r)}
+.ba,.fs-frame,.season-card,.media-stack-item,.trust-video-media{overflow:hidden}
+.season-card{border:1px solid var(--line)}
+
+/* trust strip directly under the hero */
+.trust-strip{background:#fff;border-bottom:1px solid var(--line)}
+.trust-strip-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+.trust-item{display:flex;align-items:center;gap:14px;padding:clamp(18px,2.2vw,26px) clamp(12px,1.6vw,22px);min-width:0}
+.trust-item+.trust-item{border-left:1px solid var(--line)}
+.trust-item:first-child{padding-left:0}
+.trust-ico{width:42px;height:42px;border-radius:50%;background:var(--warm-gray);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--red)}
+.trust-ico svg{width:20px;height:20px}
+.trust-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.trust-txt b{font:700 15px/1.25 var(--font);letter-spacing:-.005em;color:var(--ink)}
+.trust-txt span{font-size:13px;line-height:1.35;color:var(--muted)}
+a.trust-item{color:inherit;transition:background .2s var(--ease)}
+a.trust-item:hover b{color:var(--red)}
+a.trust-item:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+@media (max-width:900px){
+  .trust-strip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trust-item:nth-child(3){border-left:0;padding-left:0}
+  .trust-item:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:420px){.trust-item{gap:10px;padding-inline:10px}.trust-ico{width:36px;height:36px}.trust-ico svg{width:18px;height:18px}.trust-txt b{font-size:14px}.trust-txt span{font-size:12px}}
+
+/* unified services section */
+.svc-section{background:var(--warm-gray)}
+.svc-section .section-head{align-items:flex-end}
+.svc-section .section-head .lead{margin-top:14px;max-width:60ch}
+.svc-section .svc-card{border-color:transparent;box-shadow:0 1px 2px rgba(17,17,17,.05),0 8px 24px rgba(17,17,17,.04)}
+.svc-section .svc-card:hover{box-shadow:0 2px 4px rgba(17,17,17,.06),0 16px 36px rgba(17,17,17,.09)}
+.svc-card--feature .media-frame{aspect-ratio:4/3}
+.svc-card-actions{align-items:center;gap:8px 18px}
+.svc-card-actions .text-link{font-size:13.5px}
+.svc-subhead{display:flex;align-items:center;gap:16px;margin:clamp(40px,5vw,64px) 0 clamp(18px,2.4vw,26px);font:700 12px/1 var(--font);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.svc-subhead::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.svc-card--compact{position:relative}
+.svc-card--compact .media-frame{aspect-ratio:4/3}
+.svc-card--compact .svc-card-body{gap:8px;padding:clamp(16px,1.8vw,22px)}
+.svc-card--compact h3{font-size:clamp(1.05rem,1.3vw,1.2rem)}
+.svc-card--compact p{font-size:14.5px;line-height:1.55}
+.svc-card--compact .svc-card-go{display:inline-flex;align-items:center;gap:8px;margin-top:4px;font:700 13.5px/1 var(--font-body);color:var(--ink)}
+.svc-card--compact .svc-card-go::after{content:"";position:absolute;inset:0;z-index:1;border-radius:var(--r)}
+.svc-card--compact .svc-card-go:focus-visible{outline:none}
+.svc-card--compact .svc-card-go:focus-visible::after{outline:3px solid var(--red);outline-offset:2px}
+.svc-card--compact:hover .svc-card-go{color:var(--red)}
+.svc-card--compact .svc-card-go .arr{transition:transform .3s var(--ease)}
+.svc-card--compact:hover .svc-card-go .arr{transform:translateX(4px)}
+.svc-card--compact .svc-card-actions{position:relative;z-index:2}
+.svc-all{display:flex;justify-content:center;margin-top:clamp(32px,4vw,48px)}
+@media (max-width:1080px){.svc-cards--4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.svc-cards--3{grid-template-columns:none;grid-auto-flow:row}}
+@media (max-width:520px){.svc-cards--4{gap:12px}.svc-card--compact p{display:none}.svc-card--compact .svc-card-body{padding:14px}.svc-card--compact .svc-card-actions .btn{font-size:11px;padding-inline:8px}}
+
+/* Google reviews header (live listing link, no hard-coded rating or count) */
+.rv-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+.rv-head .section-head{margin-bottom:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;text-align:left}
+.rv-head .section-head h2{text-align:left}
+.rv-badge{display:inline-flex;align-items:center;gap:14px;padding:14px 20px 14px 16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 2px rgba(17,17,17,.04);color:var(--ink);transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.rv-badge:hover{border-color:var(--line-2);box-shadow:0 8px 22px rgba(17,17,17,.07)}
+.rv-badge:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rv-badge svg{width:30px;height:30px;flex-shrink:0}
+.rv-badge-txt{display:flex;flex-direction:column;gap:4px}
+.rv-badge-txt b{font:700 15px/1.2 var(--font)}
+.rv-badge-txt span{font-size:13px;color:var(--muted)}
+.rv-badge-txt span::after{content:" \2192"}
+@media (max-width:640px){.rv-head{align-items:flex-start}.rv-badge{width:100%}}
+
+/* estimate CTA band */
+.cta-band{background:var(--ink);color:#fff;padding-block:clamp(48px,6vw,72px)}
+.cta-band-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.cta-band .eyebrow{color:#fff;opacity:.75}
+.cta-band h2{color:#fff;margin-top:var(--space-head)}
+.cta-band p{margin-top:14px;font-family:var(--font-serif);color:rgba(255,255,255,.78);font-size:clamp(15px,1.3vw,17px);line-height:1.65;max-width:52ch}
+.cta-band-actions{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.cta-band-actions .btn{width:100%}
+.cta-band-note{margin:4px 0 0;font-size:13px;color:rgba(255,255,255,.65);text-align:center}
+.cta-band .btn:focus-visible{outline-color:#fff}
+@media (max-width:860px){.cta-band-grid{grid-template-columns:1fr}}
+.svc-card--compact .svc-card-actions{margin-top:10px}
+.svc-card--compact .svc-card-actions .btn{width:100%;white-space:normal;text-align:center;padding-inline:12px;min-height:40px;line-height:1.2}
+.svc-card--compact .svc-card-body>.eyebrow{display:none}
