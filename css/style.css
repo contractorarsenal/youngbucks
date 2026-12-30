@@ -1280,3 +1280,79 @@ a.btn{text-decoration:none}
 /* homepage winter cards: one column on phones (buttons were clipped two-up at 375-390px) */
 @media (max-width:560px){#winter .season-grid{grid-template-columns:minmax(0,1fr)!important}}
 .svc-feature-body .check-list+p,.info-panel .check-list+p{margin-top:14px}
+
+/* ============================================================
+   2026-12 DESIGN PASS: consolidated Services menu, rounded corners
+   ============================================================ */
+:root{--r:12px;--r-sm:8px}
+.qm-input,.qm-textarea,.pf-filter{border-radius:var(--r-sm)}
+.svc-card .media-frame{border-radius:0}
+.svc-feature-media{overflow:hidden}
+
+/* desktop nav: five items, one dominant CTA */
+.nav-links{gap:clamp(18px,2.2vw,32px)}
+@media (min-width:1081px) and (max-width:1279px){.nav-links{gap:20px}.nav-link{font-size:14px}.nav-phone{display:flex}}
+.nav-phone::before{content:"";width:16px;height:16px;flex-shrink:0;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z'/%3E%3C/svg%3E") center/contain no-repeat}
+.nav-phone:hover{color:var(--red)}
+.nav-link[aria-current="page"]::after,.nav-dd-btn.is-current::after{transform:scaleX(1)}
+
+.nav-dd{position:relative}
+.nav-dd-btn{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;line-height:inherit}
+.nav-dd-chev{transition:transform .25s var(--ease)}
+.nav-dd.open .nav-dd-chev{transform:rotate(180deg)}
+.nav-dd-panel{position:absolute;top:calc(100% + 22px);left:-28px;z-index:90;width:min(760px,calc(100vw - 2*var(--pad)));
+  background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 24px 60px rgba(17,17,17,.14);
+  padding:26px 28px 20px;opacity:0;visibility:hidden;transform:translateY(6px);
+  transition:opacity .2s var(--ease),transform .2s var(--ease),visibility 0s linear .2s}
+.nav-dd-panel::before{content:"";position:absolute;left:0;right:0;top:-24px;height:24px}
+.nav-dd.open .nav-dd-panel{opacity:1;visibility:visible;transform:none;transition:opacity .2s var(--ease),transform .2s var(--ease)}
+@media (hover:hover) and (pointer:fine){.nav-dd:hover .nav-dd-panel{opacity:1;visibility:visible;transform:none;transition:opacity .2s var(--ease),transform .2s var(--ease)}}
+.nav-dd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px}
+.nav-dd-col{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nav-dd-head{font:700 15px/1.3 var(--font);color:var(--ink);padding:4px 0 6px}
+.nav-dd-desc{font:400 13px/1.45 var(--font-body);color:var(--muted)}
+.nav-dd-sub{font:500 14px/1.35 var(--font-body);color:var(--muted);padding:5px 0}
+.nav-dd-head:hover,.nav-dd-sub:hover,.nav-dd-all:hover{color:var(--red)}
+.nav-dd-head[aria-current="page"],.nav-dd-sub[aria-current="page"]{color:var(--red)}
+.nav-dd-all{display:inline-flex;gap:6px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);width:100%;font:700 13px/1 var(--font-body);color:var(--ink);letter-spacing:.02em}
+
+/* mobile drawer: grouped, compact services */
+.drawer-top{margin-bottom:22px}
+.drawer-links{gap:0}
+.drawer-links a{border-bottom:0}
+.drawer-label{display:block;font:700 11px/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:6px 0 12px}
+.drawer-svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.drawer-links .drawer-svc a{display:flex;align-items:center;min-height:56px;padding:10px 14px;font:600 15px/1.25 var(--font);letter-spacing:-.005em;
+  background:var(--warm-gray);border-radius:var(--r-sm)}
+.drawer-links .drawer-svc a[aria-current="page"]{background:var(--ink);color:#fff}
+.drawer-links .drawer-all{font:700 14px/1 var(--font-body);padding:14px 0 22px;letter-spacing:.01em}
+.drawer-company{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.drawer-links .drawer-company a{font-size:clamp(20px,5.6vw,24px);padding-block:12px;border-bottom:1px solid var(--line)}
+.drawer-links a[aria-current="page"]{color:var(--red)}
+.drawer-foot{margin-top:24px}
+
+/* Google review cards (home + service pages) */
+.rv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px);margin-top:clamp(28px,4vw,44px)}
+.rv-card{display:flex;flex-direction:column;gap:16px;margin:0;padding:clamp(22px,2.4vw,30px);background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 2px rgba(17,17,17,.04)}
+.reviews-section .rv-card{background:var(--warm-gray);border-color:transparent}
+.rv-src{display:flex;align-items:center;gap:8px;font:600 13px/1 var(--font-body);color:var(--muted)}
+.rv-g{flex-shrink:0}
+.rv-quote{margin:0;font-family:var(--font-serif);font-size:clamp(1rem,1.2vw,1.08rem);line-height:1.6;color:var(--ink);flex:1}
+.rv-who{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.rv-avatar{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:700 13px/1 var(--font-body);flex-shrink:0}
+.rv-name{font:700 14px/1.3 var(--font-body)}
+.rv-more{margin-top:22px;text-align:center}
+.rv-more a{display:inline-flex;align-items:center;gap:8px;font:700 14px/1 var(--font-body);color:var(--ink);padding:12px 4px;border-bottom:2px solid var(--red)}
+.rv-more a:hover{color:var(--red)}
+.rv-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:clamp(28px,4vw,40px)}
+@media (max-width:1080px){.rv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rv-grid--home .rv-card:nth-child(n+5){display:none}}
+@media (max-width:640px){
+  .rv-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;
+    margin-inline:calc(-1*var(--pad));padding:2px var(--pad) 10px;scroll-padding-inline:var(--pad);scrollbar-width:none}
+  .rv-grid::-webkit-scrollbar{display:none}
+  .rv-card{scroll-snap-align:start}
+  .rv-grid--home .rv-card:nth-child(n+5){display:flex}
+  .rv-actions .btn{flex:1 1 100%}
+}

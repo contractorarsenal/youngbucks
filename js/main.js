@@ -39,18 +39,27 @@
       .map(function(r){ return {name:r.name, initials:r.initials, quote:r.quote}; });
   }
 
-  /* [data-review-mount data-tags="a,b,c" data-count="3"] — simple
-     plain-text review rows (no card UI), used on service subpages */
+  /* [data-review-mount data-tags="a,b,c" data-count="3"] or [data-featured]:
+     Google review cards (verbatim quotes from js/reviews-data.js) */
+  var YB_REVIEWS_URL="https://www.google.com/maps/place/?q=place_id:ChIJY66PqvKcfmURJIswvCgZnqA";
+  var G_SVG='<svg class="rv-g" width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   document.querySelectorAll("[data-review-mount]").forEach(function(mount){
     var tags = (mount.getAttribute("data-tags")||"").split(",").map(function(s){ return s.trim(); }).filter(Boolean);
     var count = parseInt(mount.getAttribute("data-count"),10) || 3;
-    var picks = pickReviews(tags, count);
+    var picks = mount.hasAttribute("data-featured")
+      ? YB_ALL_REVIEWS.filter(function(r){ return r.featured; }).slice(0,count)
+      : pickReviews(tags, count);
     mount.innerHTML = picks.map(function(r){
-      return '<div class="value-item" style="border-bottom:none">'+
-        '<p class="editorial" style="max-width:none">&ldquo;'+r.quote+'&rdquo;</p>'+
-        '<p style="margin-top:14px;font-weight:700;font-size:14px">&mdash; '+r.name+', Google Review</p>'+
-      '</div>';
+      return '<figure class="rv-card">'+
+        '<div class="rv-src">'+G_SVG+'<span>Google review</span></div>'+
+        '<blockquote class="rv-quote">&ldquo;'+esc(r.quote)+'&rdquo;</blockquote>'+
+        '<figcaption class="rv-who"><span class="rv-avatar" aria-hidden="true">'+esc(r.initials)+'</span><span class="rv-name">'+esc(r.name)+'</span></figcaption>'+
+      '</figure>';
     }).join("");
+    if(!mount.hasAttribute("data-no-link")){
+      mount.insertAdjacentHTML("afterend",'<p class="rv-more"><a href="'+YB_REVIEWS_URL+'" target="_blank" rel="noopener">'+G_SVG+'Read all reviews on Google <span aria-hidden="true">&rarr;</span></a></p>');
+    }
   });
 
   /* --- analytics helpers (safe no-ops if GA/Clarity aren't loaded) --- */
@@ -1215,4 +1224,16 @@
   /* --- year stamp --- */
   var y=document.getElementById("yr");
   if(y) y.textContent=new Date().getFullYear();
+})();
+
+/* --- desktop Services menu: click/tap toggle, Escape, outside click, focus leave --- */
+(function(){
+  var dd=document.getElementById("navDd");
+  if(!dd) return;
+  var btn=dd.querySelector(".nav-dd-btn");
+  function setOpen(on){dd.classList.toggle("open",on);btn.setAttribute("aria-expanded",on?"true":"false");}
+  btn.addEventListener("click",function(e){e.stopPropagation();setOpen(!dd.classList.contains("open"));});
+  document.addEventListener("click",function(e){if(!dd.contains(e.target)) setOpen(false);});
+  dd.addEventListener("keydown",function(e){if(e.key==="Escape"&&dd.classList.contains("open")){setOpen(false);btn.focus();}});
+  dd.addEventListener("focusout",function(e){if(e.relatedTarget&&!dd.contains(e.relatedTarget)) setOpen(false);});
 })();
