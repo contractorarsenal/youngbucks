@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+# Cloudflare Email Obfuscation rewrites email links to /cdn-cgi/l/email-protection#...,
+# which 404s for crawlers. Only that link path is blocked; other /cdn-cgi/ paths
+# (for example the email-decode script Google uses when rendering) stay crawlable.
+Disallow: /cdn-cgi/l/
 
 Sitemap: https://www.youngbuckslandscapingllc.com/sitemap.xml

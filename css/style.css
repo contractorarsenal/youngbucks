@@ -1506,3 +1506,19 @@ a.trust-item:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 @media (max-width:600px){.photo-pair{grid-template-columns:1fr}}
 .photo-pair .media-frame,.wall-type-card .media-frame{display:block}
 @media (max-width:1080px){.pillar:not(:first-child){padding-left:0}}
+
+/* ===== D5: sitewide type and spacing pass ===== */
+/* One body face. Body copy was switching between Source Serif and Inter from section to section;
+   Inter is now used for all body text, and the serif is kept only for customer quotes. */
+:root{--font-quote:"Source Serif 4",Georgia,"Times New Roman",serif;--font-serif:var(--font-body)}
+.rv-quote,.rc-quote{font-family:var(--font-quote)}
+.page-hero-inner>p,.page-hero-inner p{font-size:clamp(1rem,1.25vw,1.125rem);line-height:1.65;color:rgba(255,255,255,.86)}
+.intro-band p,.services-intro p,.editorial,.trust-video-body p,.svc-feature-body p,.cta p,.why-top p{line-height:1.7}
+.svc-feature-body p{font-size:clamp(15px,1.1vw,16.5px)}
+.cta p{font-size:clamp(15px,1.25vw,18px)}
+/* consistent heading rhythm */
+.h2{text-wrap:balance}
+.section-head .lead{font-size:clamp(1rem,1.2vw,1.125rem)}
+/* estimate form card (contact page and any page using .form-card) */
+.form-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 2px rgba(17,17,17,.04),0 18px 40px rgba(17,17,17,.06);padding:clamp(22px,3vw,40px);border-top:3px solid var(--red)}
+@media (max-width:560px){.form-card{padding:20px 16px}}
