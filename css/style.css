@@ -1444,3 +1444,21 @@ a.trust-item:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 .svc-card--compact .svc-card-actions{margin-top:10px}
 .svc-card--compact .svc-card-actions .btn{width:100%;white-space:normal;text-align:center;padding-inline:12px;min-height:40px;line-height:1.2}
 .svc-card--compact .svc-card-body>.eyebrow{display:none}
+
+/* ===== D2: retaining-wall types grid ===== */
+.wall-types{background:#fff}
+.wall-types .section-head .lead{max-width:44ch}
+.wall-types-feature{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,28px)}
+.wall-types-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,28px);margin-top:clamp(18px,2.4vw,28px)}
+.wall-type-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.wall-type-card .media-frame{aspect-ratio:16/10;border-radius:0}
+.wall-type-body{display:flex;flex-direction:column;gap:10px;padding:clamp(20px,2.4vw,30px);flex:1}
+.wall-type-body h3{font-size:clamp(1.2rem,1.7vw,1.5rem)}
+.wall-type-body p{color:var(--muted);line-height:1.65;flex:1}
+.wall-type-body .text-link{align-self:flex-start;margin-top:6px}
+.wall-type-card--text{background:var(--warm-gray);border-color:transparent;border-top:3px solid var(--red)}
+.wall-type-card--text .wall-type-body h3{font-size:clamp(1.1rem,1.4vw,1.25rem)}
+@media (max-width:900px){.wall-types-feature,.wall-types-more{grid-template-columns:1fr}}
+/* footer estimate button: .footer-col a was overriding the button's colour and layout */
+.footer-col a.btn{display:inline-flex;padding-block:0;font-size:12px}
+.footer-col a.btn-red,.footer-col a.btn-red:hover{color:#fff}
